@@ -8,7 +8,6 @@ import { patientsModuleSchema } from "../data/module.schema";
 
 function PatientForm({ isOpen, onClose, selectedPatient, onAfterSave, menu_id }) {
 
-
   const {
     loading,
     fetchingPatient,

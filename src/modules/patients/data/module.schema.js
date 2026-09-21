@@ -56,15 +56,15 @@ export const patientsModuleSchema = {
     // { column_name: "status", type: "badge", color_field: "status_color" },
   ],
   columnMappings: [
-    // { is_sys_user: "System User" },
-    // { isEmailSend: "Verification Email Sent" },
-    // { contactNo: "Contact No" },
-    // { whatsappNo: "Whatsapp No" },
-    // { date_of_birth: "Date Of Birth" },
-    // { lastLogin: "Last Login" },
+    { is_sys_user: "System User" },
+    { isEmailSend: "Verification Email Sent" },
+    { contactNo: "Contact No" },
+    { whatsappNo: "Whatsapp No" },
+    { date_of_birth: "Date Of Birth" },
+    { lastLogin: "Last Login" },
     // { company_id: "Company Name" },
-    // { userName: "User Name" },
-    // { roleID: "User Role" },
+    { userName: "User Name" },
+    { roleID: "User Role" },
     // { is_approver: "Approval Privileges" },
     // { otp: "OTP" },
   ],
@@ -107,29 +107,7 @@ export const patientsModuleSchema = {
       modified_by: null,
       modified_date: null
     },
-    // {
-    //   patient_id: null,
-    //   adminID: null,
-    //   name: null,
-    //   default_company: null,
-    //   time_zone: "Asia/Kolkata",
-    //   company_id: null,
-    //   is_approver: "no",
-    //   patientName: null,
-    //   email: null,
-    //   isEmailSend: "no",
-    //   password: null,
-    //   // is_sys_user: "no",
-    //   roleID: null,
-    //   address: null,
-    //   google_location: null,
-    //   contactNo: null,
-    //   whatsappNo: null,
-    //   dateOfBirth: null,
-    //   created_by: null,
-    //   modified_by: null,
-    //   status: "inactive",
-    // },
+  
     sections: [
       // `columns` decides the grid and each field controls label/type/required state.
       {
@@ -145,20 +123,24 @@ export const patientsModuleSchema = {
         fields: [
           { name: "full_name", label: "Patient Name", type: "text", required: true, readOnly: true, placeholder: "Enter patient name" },
           { name: "mobile_no", label: "Mobile Number", type: "text", required: true, placeholder: "Enter patient mobile number" },
-
-          // { name: "email", label: "Email", type: "email", placeholder: "Enter email" },
-          // { name: "date_of_birth", label: "Date of birth", type: "date", required: true, placeholder: "Birth date" },
         ]
       },
       {
-        columns: 4,
+        columns: 2,
         fields: [
           { name: "date_of_birth", label: "Date of birth", type: "date", required: true, placeholder: "Birth date" },
-          { name: "age", label: "Age", type: "number", readOnly: true, placeholder: "Age" },
+          { name: "aadhaar_no", label: "Aadhaar Card Number", type: "text", placeholder: "Enter Aadhaar card number" },
+        ]
+      },
+      {
+        columns: 3,
+        fields: [
+          { name: "age", label: "Age", type: "number", readOnly: true, gridSpan:2, placeholder: "Age" },
           {
             name: "age_unit",
             label: "Age Unit",
-            type: "select",
+            type: "radio",
+            gridSpan:5,
             options: [
               { value: "years", label: "years" },
               { value: "months", label: "months" },
@@ -168,7 +150,8 @@ export const patientsModuleSchema = {
           {
             name: "gender",
             label: "Gender",
-            type: "select",
+            type: "radio",
+            gridSpan:5,
             required: true,
             options: [
               { value: "male", label: "Male" },
@@ -176,19 +159,6 @@ export const patientsModuleSchema = {
               { value: "other", label: "Other" }
             ],
           },
-
-          // { name: "patientName", label: "Patient Name", type: "text", required: true, disabled: true, placeholder: "Enter patient name" },
-          // { name: "whatsappNo", label: "Whatsapp Number", type: "text", placeholder: "Enter whatsapp number" },
-          // {
-          //   name: "time_zone",
-          //   label: "Time Zone",
-          //   type: "select",
-          //   options: [
-          //     { value: "Asia/Kolkata", label: "(UTC+05:30) India Standard Time (IST)" },
-          //     { value: "UTC+04:00", label: "(UTC+04:00) Gulf Standard Time (GST)" },
-          //     { value: "UTC+00:00", label: "(UTC+00:00) Greenwich Mean Time (GMT)" },
-          //   ],
-          // },
         ]
       },
       {
@@ -197,7 +167,7 @@ export const patientsModuleSchema = {
           {
             name: "blood_group",
             label: "Blood Group",
-            type: "select",
+            type: "radio",
             options: [
               { value: "A+", label: "A+" },
               { value: "A-", label: "A-" },
@@ -209,25 +179,9 @@ export const patientsModuleSchema = {
               { value: "O-", label: "O-" }
             ]
           },
-          { name: "email", label: "Email", type: "email", placeholder: "Enter email" },
+          { name: "email", label: "Email", type: "email", required: true, placeholder: "Enter email" },
         ]
       },
-      // {
-      //   columns: 3,
-      //   fields: [
-      //     // { name: "google_location", label: "Google Location", type: "text", placeholder: "Enter google location" },
-      //     {
-      //       name: "status",
-      //       label: "Status",
-      //       type: "radio",
-      //       required: true,
-      //       options: [
-      //         { value: "active", label: "Active" },
-      //         { value: "inactive", label: "Inactive" },
-      //       ],
-      //     },
-      //   ]
-      // },
       {
         columns: 1,
         fields: [
@@ -287,142 +241,40 @@ export const patientsModuleSchema = {
       //     },
       //   ]
       // },
-      // {
-      //   columns: 3,
-      //   fields: [
-      // { name: "google_location", label: "Google Location", type: "text", placeholder: "Enter google location" },
-      // {
-      //   name: "roleID",
-      //   label: "User Role",
-      //   type: "smartSelect",
-      //   required: true,
-      //   id: "roleID",
-      //   config: {
-      //     type: 'roles',
-      //     valueKey: 'role_id',
-      //     source: 'user_role_master',
-      //     statusCheck: true,
-      //     getLabel: (item) => `${item.roleName}`,
-      //     getValue: (item) => item.roleID,
-      //     placeholder: 'Select Role',
-      //     list: "roleName,roleID",
-      //     allowAddNew: false, preload: false, cache: false, showRecent: false
-      //   },
-      //   // <SmartSelectInput
-      //   //     id="customer" label="" value={defaultFormData?.customer_id}
-      //   //     onSelect={(data) => {
-      //   //       handleInputChange("customer_id", data)
-      //   //     }}
-      //   //     onObjectSelect={() => { }}
-      //   // config={{
-      //   //   type: 'customer', valueKey: 'customer_id', source: 'customer', statusCheck: true,
-      //   //   getLabel: (item) => `${item.name}`,
-      //   //   getValue: (item) => item.customer_id,
-      //   //   placeholder: 'Select Customer',
-      //   //   list: "name,customer_id",
-      //   //   allowAddNew: true, preload: true, cache: true, showRecent: true
-      //   // }}
-      //   //   />
-      // },
-      //   ],
-      // },
-
-      // {
-      //   columns: 1,
-      //   fields: [
-      //     { name: "address", label: "Address", type: "editor", placeholder: "Enter address", rows: 4 },
-      //   ],
-      // },
     ],
   },
-  // validationSchema: z.object({
-  //   name: z.string().nullable().refine((val) => val !== null && val.trim() !== "", {
-  //     message: "Name is required",
-  //   }),
-  //   email: z.string().nullable().refine((val) => val !== null && val.trim() !== "", {
-  //     message: "Email is required",
-  //   }).refine((val) => /\S+@\S+\.\S+/.test(val), {
-  //     message: "Invalid email address",
-  //   }),
-  //   patientName: z.string().nullable().refine((val) => val !== null && val.trim() !== "", {
-  //     message: "Patient Name is required",
-  //   }),
-  //   dateOfBirth: z.coerce.date().nullable()
-  //     .refine((val) => val !== null, {
-  //       message: "Date of Birth is required",
-  //     })
-  //     .refine((val) => val && val >= new Date("1900-01-01"), {
-  //       message: "Too old",
-  //     })
-  //     .refine((val) => val && val <= new Date(), {
-  //       message: "Birth date cannot be in the future",
-  //     }),
-  //   roleID: z.any().refine((value) => value !== "" && value !== null && value !== undefined, {
-  //     message: "Role is required",
-  //   }),
-  //   status: z.string()
-
-  // })
   validationSchema: z.object({
 
-    first_name: z.string()
-      .nullable()
-      .refine((val) => val !== null && val.trim() !== "", {
+    first_name: z.string() .nullable() .refine((val) => val !== null && val.trim() !== "", {
         message: "First Name is required",
-      })
-      .refine((val) => val && val.trim().length >= 2, {
-        message: "First Name must be at least 2 characters",
-      }),
-
-    last_name: z.string()
-      .nullable()
-      .refine((val) => val !== null && val.trim() !== "", {
+      }).refine((val) => val && val.trim().length >= 2, {
+        message: "First Name must be at least 2 characters",}),
+    last_name: z.string().nullable() .refine((val) => val !== null && val.trim() !== "", {
         message: "Last Name is required",
-      })
-      .refine((val) => val && val.trim().length >= 2, {
-        message: "Last Name must be at least 2 characters",
-      }),
-
-
-    full_name: z.string()
-      .nullable()
-      .refine((val) => val !== null && val.trim() !== "", {
+      }).refine((val) => val && val.trim().length >= 2, {
+        message: "Last Name must be at least 2 characters",}),
+    full_name: z.string() .nullable() .refine((val) => val !== null && val.trim() !== "", {
         message: "Patient Name is required",
-      })
-      .refine((val) => val && val.trim().length >= 2, {
-        message: "Patient Name must be at least 2 characters",
-      }),
-
-    mobile_no: z.string()
-      .nullable()
-      .refine((val) => val !== null && val.trim() !== "", {
+      }).refine((val) => val && val.trim().length >= 2, {
+        message: "Patient Name must be at least 2 characters",}),
+    mobile_no: z.string() .nullable() .refine((val) => val !== null && val.trim() !== "", {
         message: "Mobile Number is required",
-      })
-      .refine((val) => /^\d{10}$/.test(val), {
-        message: "Mobile Number must be 10 digits",
-      }),
-
-    date_of_birth: z.coerce.date()
-      .nullable()
-      .refine((val) => val !== null, {
+      }).refine((val) => /^\d{10}$/.test(val), {
+        message: "Mobile Number must be 10 digits",}),
+    date_of_birth: z.coerce.date() .nullable() .refine((val) => val !== null, {
         message: "Date of Birth is required",
-      })
-      .refine((val) => val && val >= new Date("1900-01-01"), {
+      }).refine((val) => val && val >= new Date("1900-01-01"), {
         message: "Too old",
-      })
-      .refine((val) => val && val <= new Date(), {
-        message: "Birth date cannot be in the future",
-      }),
-
-    gender: z.string()
-      .nullable()
-      .refine((val) => val !== null && val !== "", {
+      }).refine((val) => val && val <= new Date(), {
+        message: "Birth date cannot be in the future",}),
+    email: z.string().nullable().refine((val) => val !== null && val.trim() !== "", {
+      message: "Email is required",
+      }).refine((val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+      message: "Invalid email address",}),
+    gender: z.string() .nullable() .refine((val) => val !== null && val !== "", {
         message: "Gender is required",
-      })
-      .refine((val) => ["male", "female", "other"].includes(val), {
-        message: "Invalid Gender",
-      }),
-
+      }).refine((val) => ["male", "female", "other"].includes(val), {
+        message: "Invalid Gender",}),
   })
 };
 

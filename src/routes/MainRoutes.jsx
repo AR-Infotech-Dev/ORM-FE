@@ -24,7 +24,7 @@ const DoctorsModulePage = lazy(() => import("@modules/doctors/DoctorsModulePage"
 const UserRoleMasterPage = lazy(() => import("@modules/user-role/UserRoleModulePage"));
 const MedicineMasterPage = lazy(() => import("@modules/medicine-master/MedicineModulePage"));
 
-const LabModulePage = lazy(() => import("@modules/lab/LabModulePage"));
+// const LabModulePage = lazy(() => import("@modules/lab/LabModulePage"));
 const DepartmentsModulePage= lazy(() => import("@modules/departments/DepartmentsModulePage"));
 const AppointmentModulePage = lazy( () => import("@modules/appointment/AppointmentModulePage") );
 const withPermission = (menuId, element) => (
@@ -48,7 +48,7 @@ const menuRouteComponents = {
   "/doctors": DoctorsModulePage,
   "/users-roles": UserRoleMasterPage,
   "/medicine-master": MedicineMasterPage,
-  "/lab": LabModulePage,
+  // "/lab": LabModulePage,
   "/departments": DepartmentsModulePage,
   "/appointments": AppointmentModulePage,
 };
