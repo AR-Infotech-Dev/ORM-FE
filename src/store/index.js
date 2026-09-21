@@ -13,6 +13,7 @@ import doctorsReducer from "@modules/doctors/data/doctors.slice"
 // import labReducer from "@modules/lab/data/lab.slice";
 import departmentsReducer from "@modules/departments/data/departments.slice";
 import appointmentReducer from "@modules/appointment/data/appointment.slice";
+import testmasterReducer from "@modules/test-master/data/test.slice";
 export const store = configureStore({
   reducer: {
     moduleFilters: moduleFiltersReducer,
@@ -27,6 +28,7 @@ export const store = configureStore({
     // lab: labReducer,
     departments:departmentsReducer,
     appointment: appointmentReducer,
+    test: testmasterReducer,
   },
 });
 

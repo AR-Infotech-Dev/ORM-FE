@@ -45,10 +45,13 @@ export function getRowIdentifier(row) {
     row?.userId ??
     row?.menu_id ??
     row?.customer_id ??
+    row?.department_id ??
+    row?.lab_test_id??
 
     row?.patient_id ??
     row?.doctor_id ??
     row?.company_id
+    
   );
 }
 
@@ -371,6 +374,8 @@ function ActionCell({ row, index, editRow, onDeleteRow, rowActions = [], renderA
   }
 
   const actions = [
+    
+
     typeof editRow === "function"
       ? {
         key: "edit",

@@ -23,6 +23,8 @@ const PatientsModulePage = lazy(() => import("@modules/patients/PatientsModulePa
 const DoctorsModulePage = lazy(() => import("@modules/doctors/DoctorsModulePage"));
 const UserRoleMasterPage = lazy(() => import("@modules/user-role/UserRoleModulePage"));
 const MedicineMasterPage = lazy(() => import("@modules/medicine-master/MedicineModulePage"));
+const TestModulePage = lazy(() => import("@modules/test-master/TestModulePage"));
+const LabModulePage = lazy(() => import("@modules/lab/LabModulePage"));
 
 // const LabModulePage = lazy(() => import("@modules/lab/LabModulePage"));
 const DepartmentsModulePage= lazy(() => import("@modules/departments/DepartmentsModulePage"));
@@ -51,6 +53,7 @@ const menuRouteComponents = {
   // "/lab": LabModulePage,
   "/departments": DepartmentsModulePage,
   "/appointments": AppointmentModulePage,
+  "/test-master":TestModulePage,
 };
 
 function DefaultMenuRedirect() {

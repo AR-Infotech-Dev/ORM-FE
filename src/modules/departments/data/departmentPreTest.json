@@ -1,0 +1,380 @@
+{
+  "General Medicine": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "SpO2", "visible": true, "required": false, "unit": "%", "placeholder": "e.g. 98" },
+      { "id": 5, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "Random Blood Sugar (RBS)", "required": true }
+    ]
+  },
+
+  "Neurology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "SpO2", "visible": true, "required": false, "unit": "%", "placeholder": "e.g. 98" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Blood Sugar", "required": true },
+      { "id": 2, "name": "Complete Blood Count (CBC)", "required": false }
+    ]
+  },
+
+  "Gynecology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "Blood Group", "required": true },
+      { "id": 3, "name": "Pregnancy Test", "required": false }
+    ]
+  },
+
+  "Cardiology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "SpO2", "visible": true, "required": true, "unit": "%", "placeholder": "e.g. 98" },
+      { "id": 4, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "ECG (12 Lead)", "required": true },
+      { "id": 2, "name": "Random Blood Sugar (RBS)", "required": true }
+    ]
+  },
+
+  "Dermatology": {
+    "vitalFields": [
+      { "id": 1, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 2, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" },
+      { "id": 3, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": false }
+    ]
+  },
+
+  "Dental": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": false, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "SpO2", "visible": true, "required": false, "unit": "%", "placeholder": "e.g. 98" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Blood Sugar", "required": false }
+    ]
+  },
+  "Pediatrics": {
+    "vitalFields": [
+      { "id": 1, "name": "Temperature", "visible": true, "required": true, "unit": "°C", "placeholder": "e.g. 37.0" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 90" },
+      { "id": 3, "name": "SpO2", "visible": true, "required": false, "unit": "%", "placeholder": "e.g. 98" },
+      { "id": 4, "name": "Weight", "visible": true, "required": true, "unit": "kg", "placeholder": "e.g. 25" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "Blood Sugar", "required": false }
+    ]
+  },
+
+  "Orthopedics": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" },
+      { "id": 4, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "X-Ray", "required": true },
+      { "id": 2, "name": "Complete Blood Count (CBC)", "required": false }
+    ]
+  },
+
+  "ENT": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": false, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "SpO2", "visible": true, "required": true, "unit": "%", "placeholder": "e.g. 98" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Hearing Test", "required": true },
+      { "id": 2, "name": "Complete Blood Count (CBC)", "required": false }
+    ]
+  },
+
+  "Ophthalmology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": false, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Visual Acuity Test", "required": true },
+      { "id": 2, "name": "Eye Pressure Test", "required": false }
+    ]
+  },
+
+  "Psychiatry": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": false },
+      { "id": 2, "name": "Thyroid Function Test", "required": false }
+    ]
+  },
+
+  "Pulmonology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "SpO2", "visible": true, "required": true, "unit": "%", "placeholder": "e.g. 98" },
+      { "id": 4, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Chest X-Ray", "required": true },
+      { "id": 2, "name": "Pulmonary Function Test", "required": true }
+    ]
+  },
+
+  "Gastroenterology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Weight", "visible": true, "required": true, "unit": "kg", "placeholder": "e.g. 68" },
+      { "id": 4, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Liver Function Test (LFT)", "required": true },
+      { "id": 2, "name": "Complete Blood Count (CBC)", "required": false }
+    ]
+  },
+
+  "Nephrology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Weight", "visible": true, "required": true, "unit": "kg", "placeholder": "e.g. 68" },
+      { "id": 4, "name": "SpO2", "visible": true, "required": false, "unit": "%", "placeholder": "e.g. 98" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Kidney Function Test (KFT)", "required": true },
+      { "id": 2, "name": "Urine Routine Test", "required": true }
+    ]
+  },
+
+  "Urology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": false, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Urine Routine Test", "required": true },
+      { "id": 2, "name": "Kidney Function Test (KFT)", "required": false }
+    ]
+  },
+
+  "Endocrinology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": false, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Weight", "visible": true, "required": true, "unit": "kg", "placeholder": "e.g. 68" },
+      { "id": 4, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Fasting Blood Sugar", "required": true },
+      { "id": 2, "name": "Thyroid Function Test", "required": true },
+      { "id": 3, "name": "HbA1c", "required": true }
+    ]
+  },
+
+  "Oncology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": true, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "Weight", "visible": true, "required": true, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "Liver Function Test (LFT)", "required": true },
+      { "id": 3, "name": "Kidney Function Test (KFT)", "required": false }
+    ]
+  },
+
+  "Rheumatology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": false, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "ESR", "required": true },
+      { "id": 2, "name": "C-Reactive Protein (CRP)", "required": true }
+    ]
+  },
+
+  "Infectious Disease": {
+    "vitalFields": [
+      { "id": 1, "name": "Temperature", "visible": true, "required": true, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 2, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 3, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 4, "name": "SpO2", "visible": true, "required": true, "unit": "%", "placeholder": "e.g. 98" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "C-Reactive Protein (CRP)", "required": false }
+    ]
+  },
+
+  "Emergency Medicine": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": true, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "SpO2", "visible": true, "required": true, "unit": "%", "placeholder": "e.g. 98" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "Random Blood Sugar (RBS)", "required": true },
+      { "id": 3, "name": "ECG (12 Lead)", "required": false }
+    ]
+  },
+
+  "Anesthesiology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "SpO2", "visible": true, "required": true, "unit": "%", "placeholder": "e.g. 98" },
+      { "id": 4, "name": "Weight", "visible": true, "required": true, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "ECG (12 Lead)", "required": true },
+      { "id": 3, "name": "Kidney Function Test (KFT)", "required": false }
+    ]
+  },
+
+  "General Surgery": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "Blood Sugar", "required": false },
+      { "id": 3, "name": "Chest X-Ray", "required": false }
+    ]
+  },
+
+  "Plastic Surgery": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "Blood Sugar", "required": false }
+    ]
+  },
+
+  "Physiotherapy": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": false, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" },
+      { "id": 4, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "X-Ray", "required": false },
+      { "id": 2, "name": "Range of Motion Assessment", "required": true }
+    ]
+  },
+
+  "Geriatrics": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "SpO2", "visible": true, "required": false, "unit": "%", "placeholder": "e.g. 98" },
+      { "id": 5, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "Blood Sugar", "required": true }
+    ]
+  },
+
+  "Hematology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "Weight", "visible": true, "required": false, "unit": "kg", "placeholder": "e.g. 68" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": true },
+      { "id": 2, "name": "Hemoglobin Test", "required": true },
+      { "id": 3, "name": "Platelet Count", "required": false }
+    ]
+  },
+
+  "Radiology": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": false, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "SpO2", "visible": true, "required": false, "unit": "%", "placeholder": "e.g. 98" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "X-Ray", "required": true },
+      { "id": 2, "name": "Ultrasound", "required": false },
+      { "id": 3, "name": "CT Scan", "required": false }
+    ]
+  },
+
+  "Nuclear Medicine": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Weight", "visible": true, "required": true, "unit": "kg", "placeholder": "e.g. 68" },
+      { "id": 4, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Thyroid Function Test", "required": true },
+      { "id": 2, "name": "Kidney Function Test (KFT)", "required": false }
+    ]
+  },
+
+  "Pain Management": {
+    "vitalFields": [
+      { "id": 1, "name": "Blood pressure", "visible": true, "required": true, "unit": "mmHg", "placeholder": "e.g. 120/80" },
+      { "id": 2, "name": "Pulse", "visible": true, "required": true, "unit": "bpm", "placeholder": "e.g. 72" },
+      { "id": 3, "name": "Temperature", "visible": true, "required": false, "unit": "°C", "placeholder": "e.g. 36.8" },
+      { "id": 4, "name": "SpO2", "visible": true, "required": false, "unit": "%", "placeholder": "e.g. 98" }
+    ],
+    "preTests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)", "required": false },
+      { "id": 2, "name": "X-Ray", "required": false }
+    ]
+  }
+}
