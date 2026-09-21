@@ -18,10 +18,15 @@ const AccessControlModulePage = lazy(() => import("@modules/access-control/Acces
 const UserProfilePage = lazy(() => import("@modules/profile/UserProfilePage"));
 const CompanySettingModulePage = lazy(() => import("@modules/company-setting/CompanySettingModulePage"));
 const ClinicSettingModulePage = lazy(() => import("@modules/clinic-settings/ClinicSettingModulePage"));
+
+const PatientsModulePage = lazy(() => import("@modules/patients/PatientsModulePage"));
+const DoctorsModulePage = lazy(() => import("@modules/doctors/DoctorsModulePage"));
 const UserRoleMasterPage = lazy(() => import("@modules/user-role/UserRoleModulePage"));
 const MedicineMasterPage = lazy(() => import("@modules/medicine-master/MedicineModulePage"));
 const TestModulePage = lazy(() => import("@modules/test-master/TestModulePage"));
 const LabModulePage = lazy(() => import("@modules/lab/LabModulePage"));
+
+// const LabModulePage = lazy(() => import("@modules/lab/LabModulePage"));
 const DepartmentsModulePage= lazy(() => import("@modules/departments/DepartmentsModulePage"));
 const AppointmentModulePage = lazy( () => import("@modules/appointment/AppointmentModulePage") );
 const withPermission = (menuId, element) => (
@@ -39,10 +44,13 @@ const menuRouteComponents = {
   "/company-master": CompanyMasterModulePage,
   "/access-control": AccessControlModulePage,
   "/company-setting": CompanySettingModulePage,
+
   "/clinic-settings": ClinicSettingModulePage,
+  "/patients": PatientsModulePage,
+  "/doctors": DoctorsModulePage,
   "/users-roles": UserRoleMasterPage,
   "/medicine-master": MedicineMasterPage,
-  "/lab": LabModulePage,
+  // "/lab": LabModulePage,
   "/departments": DepartmentsModulePage,
   "/appointments": AppointmentModulePage,
   "/test-master":TestModulePage,

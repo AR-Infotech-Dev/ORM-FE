@@ -47,6 +47,9 @@ export function getRowIdentifier(row) {
     row?.customer_id ??
     row?.department_id ??
     row?.lab_test_id??
+
+    row?.patient_id ??
+    row?.doctor_id ??
     row?.company_id
     
   );
