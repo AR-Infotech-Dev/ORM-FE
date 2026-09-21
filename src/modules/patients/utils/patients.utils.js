@@ -61,6 +61,7 @@ export function normalizePatientData(selectedPatient = {}) {
     ...patientsModuleSchema.form.initialValues,
     ...selectedPatient,
     // clinic_id: selectedPatient?.clinic_id || selectedPatient?.clinicId || "",
+    patient_id: selectedPatient?.patient_id || selectedPatient?.patientId || "",
     first_name: selectedPatient?.first_name || selectedPatient?.firstName || "",
     middle_name: selectedPatient?.middle_name || selectedPatient?.middleName || "",
     last_name: selectedPatient?.last_name || selectedPatient?.lastName || "",
@@ -90,3 +91,59 @@ export const generateCredentials = (name, birthDate) => {
     password: password,
   };
 };
+
+export const calculateAge = (dateOfBirth) => {
+  const dob = new Date(dateOfBirth);
+  const today = new Date();
+
+  if (isNaN(dob.getTime()) || dob > today) {
+    return {
+      age: 0,
+      unit: "",
+    };
+  }
+
+  // Less than 1 month
+  const diffInDays = Math.floor(
+    (today - dob) / (1000 * 60 * 60 * 24)
+  );
+
+  if (diffInDays < 30) {
+    return {
+      age: diffInDays,
+      unit: "days",
+    };
+  }
+
+  // Less than 1 year
+  let months =
+    (today.getFullYear() - dob.getFullYear()) * 12 +
+    (today.getMonth() - dob.getMonth());
+
+  if (today.getDate() < dob.getDate()) {
+    months--;
+  }
+
+  if (months < 12) {
+    return {
+      age: months,
+      unit: "months",
+    };
+  }
+
+  // 1 year or more
+  let years = today.getFullYear() - dob.getFullYear();
+
+  if (
+    today.getMonth() < dob.getMonth() ||
+    (today.getMonth() === dob.getMonth() &&
+      today.getDate() < dob.getDate())
+  ) {
+    years--;
+  }
+
+  return {
+    age: years,
+    unit: "years",
+  };
+}

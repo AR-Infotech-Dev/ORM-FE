@@ -1,6 +1,6 @@
 import { toast } from "react-toastify";
 import { useEffect, useState } from "react";
-import { getPatientIdentifier, normalizePatientData, generateCredentials } from "../utils/patients.utils";
+import { getPatientIdentifier, normalizePatientData, generateCredentials, calculateAge } from "../utils/patients.utils";
 import { getPatientDetails, savePatient } from "../data/patients.service";
 import { patientsModuleSchema } from "../data/module.schema";
 
@@ -69,24 +69,16 @@ export const usePatientForm = ({ isOpen, onClose, onAfterSave, selectedPatient }
                 .filter(Boolean)
                 .join(" ");
         }
-
         // Calculate Age from Date of Birth
         if (name === "date_of_birth") {
             if (value) {
-                const today = new Date();
-                const birthDate = new Date(value);
-                let age = today.getFullYear() - birthDate.getFullYear();
-                const monthDifference =
-                    today.getMonth() - birthDate.getMonth();
-                if ( monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate()) ) {
-                    age--;
-                }
+                const { age, unit } = calculateAge(value);
                 nextData.age = age;
-            } else { 
-                nextData.age = ""; 
+                nextData.age_unit = unit;
+            } else {
+                nextData.age = 0;
             }
         }
-
         setFormData(nextData);
     };
 
