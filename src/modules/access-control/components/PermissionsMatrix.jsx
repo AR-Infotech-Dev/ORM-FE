@@ -17,7 +17,7 @@ function PermissionsEmptyState() {
         </div>
         <h3 className="mt-6 text-lg font-semibold text-slate-700">Select Role</h3>
         <p className="mt-2 text-sm leading-6 text-slate-500">
-          Select a role from the sidebar. These permissions apply to all users assigned to that role in the selected company.
+          Select a role from the sidebar. These permissions apply to users assigned to that role across all companies.
         </p>
       </div>
     </div>

@@ -6,14 +6,15 @@ import companyMasterReducer from "@modules/company-master/data/companyMaster.sli
 import menuMasterReducer from "@modules/menu-master/data/menuMaster.slice";
 import userroleReducer from "@modules/user-role/data/userrole.slice";
 
-import patientsReducer from "@modules/patients/data/patients.slice"
-import doctorsReducer from "@modules/doctors/data/doctors.slice"
+import productsReducer from "@modules/products/data/products.slice";
+import dealerMasterReducer from "@modules/dealer/data/dealer.slice";
+import myTeamReducer from "@modules/myTeams/data/myTeams.slice";
+import orderBookingReducer from "@modules/orders/booking/data/booking.slice";
+import orderConfirmationReducer from "@modules/orders/confirmation/data/confirmation.slice";
+import readyStockReducer from "@modules/orders/ready-stock/data/readyStock.slice";
+import dispatchReducer from "@modules/orders/dispatch/data/dispatch.slice";
 
 
-// import labReducer from "@modules/lab/data/lab.slice";
-import departmentsReducer from "@modules/departments/data/departments.slice";
-import appointmentReducer from "@modules/appointment/data/appointment.slice";
-import testmasterReducer from "@modules/test-master/data/test.slice";
 export const store = configureStore({
   reducer: {
     moduleFilters: moduleFiltersReducer,
@@ -22,13 +23,13 @@ export const store = configureStore({
     companyMaster: companyMasterReducer,
     menuMaster: menuMasterReducer,
     userrole: userroleReducer,
-
-    patients: patientsReducer,
-    doctors: doctorsReducer,
-    // lab: labReducer,
-    departments:departmentsReducer,
-    appointment: appointmentReducer,
-    test: testmasterReducer,
+    products: productsReducer,
+    dealers: dealerMasterReducer,
+    myTeam: myTeamReducer,
+    orderBooking: orderBookingReducer,
+    orderConfirmation: orderConfirmationReducer,
+    readyStock: readyStockReducer,
+    dispatch: dispatchReducer,
   },
 });
 

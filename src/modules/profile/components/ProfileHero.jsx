@@ -5,6 +5,7 @@ export function ProfileHero({ profile, loading, saving, onSave }) {
   const displayName = profile.name || "User";
 
   return (
+    
     <div className="profile-form-hero">
       <div className="profile-form-avatar">{getInitials(displayName)}</div>
       <div className="profile-form-heading">

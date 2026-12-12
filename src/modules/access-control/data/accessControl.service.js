@@ -9,10 +9,9 @@ export const getAccessMenus = async () => {
   });
 };
 
-export const getIdentityPermissions = async (identityId) => {
-  return await makeRequest(`/permissions/${identityId}`, {
-    method: "POST",
-    body: {},
+export const getIdentityPermissions = async (identity) => {
+  return await makeRequest(`/permissions/${identity.id}`, {
+    method: "GET",
   });
 };
 
@@ -20,10 +19,6 @@ export const saveIdentityPermissions = async ({ identity, permissions }) => {
   return await makeRequest(`/permissions/save/${identity.id}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: {
-      role_id: Number(identity.id),
-      company_id: parseInt(identity.company_id),
-      permissions,
-    },
+    body: { permissions },
   });
 };

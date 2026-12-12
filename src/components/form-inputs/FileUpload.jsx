@@ -152,11 +152,6 @@ function FileUpload({ field, value, onChange, error }) {
         <div className="mt-1 divide-y divide-slate-200 rounded border border-slate-200 bg-white">
           {files.map((file, index) => (
             <div className="flex min-w-0 items-center gap-2 px-3 py-2" key={`${file.name || file.file_name || "file"}-${index}`}>
-              {console.log(file)}
-              {console.log(field)}
-              {console.log(isImageFile(file))}
-              {console.log(field.showPreview && isImageFile(file))}
-
               {field.showPreview && isImageFile(file)
                 ? <ImagePreview file={file} />
                 : <FileText size={16} className="shrink-0 text-slate-500" />}

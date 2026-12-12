@@ -21,11 +21,9 @@ const DEFAULT_MODULES = buildDefaultModules();
 
 export function useAccessControlModule({ currentUser = {} }) {
   const isSuperAdmin = currentUser?.role_slug === "super_admin";
-  const currentCompanyId = isSuperAdmin ? "" : currentUser?.company_id || currentUser?.default_company || "";
 
   const accessMenus = flattenMenuModules(getStoredMenuList());
-  const accessMenu = accessMenus.find(menu => menu.module_name === 'access-control' || menu.menu_link === 'access-control');
-  const canEdit = isSuperAdmin || hasMenuAccess(accessMenu?.menu_id, accessMenus, getStoredPermissions(), 'edit');
+  const canEdit = isSuperAdmin;
   const requestVersion = useRef(0);
   const [selectedIdentity, setSelectedIdentity] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -63,7 +61,7 @@ export function useAccessControlModule({ currentUser = {} }) {
 
     try {
       setLoadingPermissions(true);
-      const res = await getIdentityPermissions(identity.id);
+      const res = await getIdentityPermissions(identity);
 
       if (!res?.success) throw new Error(res?.message || "Unable to load role permissions");
       return normalizePermissionMap(res);
@@ -166,7 +164,6 @@ export function useAccessControlModule({ currentUser = {} }) {
   return {
     canEdit,
     saving,
-    currentCompanyId,
     selectedIdentity,
     setSelectedIdentity,
     loadingMenus,

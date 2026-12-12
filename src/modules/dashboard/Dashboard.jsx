@@ -1,27 +1,65 @@
 import { useAuth } from "@auth/components/AuthProvider";
-import { DashboardHeader } from "./components/DashboardHeader";
 import { useDashboardData } from "./hooks/useDashboardData";
+import SalesmanStats from "./components/Salesmanstats";
+import TodaysVisitPlan from "./components/TodaysVisitPlan";
+import SalesOverview from "./components/SalesOverview";
+import AttendanceCard from "./components/AttendanceCard";
+import TopDealers from "./components/TopDealers";
+import RecentOrders from "./components/RecentOrders";
+import PendingActions from "./components/PendingActions";
+import MoreVisitsBanner from "./components/MoreVisitsBanner";
+import SpinnerIllustration from "@/components/ui/SpinnerIllustration";
 
 export function Dashboard() {
   const { authSession } = useAuth();
   const roleSlug = authSession?.user?.role_slug || "user";
-
-  const {
-    dashboard,
-    loadDashboard,
-    loadingDashboard,
-    dashboardError,
-    dashboardFilter,
-    setDashboardFilterValue,
-    clearDashboardFilter,
-    adminView,
-  } = useDashboardData({ roleSlug });
+  const { loadingDashboard } = useDashboardData({ roleSlug });
 
   return (
-    <main className="dashboard-page w-auto h-auto justify-center items-center">
-      <h1 className="text-3xl">
-        Dashboard
-      </h1>
+    <main className="dashboard-page flex h-[calc(100vh-64px)] w-full flex-col overflow-auto scrollbar-none gap-1.5!">
+      {loadingDashboard
+        ? <div className="flex justify-center items-center h-full">
+          <SpinnerIllustration />
+        </div>
+        : <>
+          {/* Stats */}
+          <div className="shrink-0">
+            <SalesmanStats />
+          </div>
+
+          {/* 3 Scrollable Columns */}
+          <div className="mt-0.5 min-h-0 flex-1">
+            <div className="grid min-h-0 w-full grid-cols-1 gap-2 lg:h-full lg:grid-cols-12">
+
+              {/* Column 1 */}
+              <div className="min-w-0 lg:col-span-4">
+                <div className="flex w-full flex-col gap-2">
+                  <TodaysVisitPlan />
+                  <RecentOrders />
+                </div>
+              </div>
+
+              {/* Column 2 */}
+              <div className="min-w-0 lg:col-span-4">
+                <div className="flex w-full flex-col gap-2">
+                  <SalesOverview />
+                  <PendingActions />
+                </div>
+              </div>
+
+              {/* Column 3 */}
+              <div className="min-w-0 lg:col-span-4">
+                <div className="flex w-full flex-col gap-2">
+                  <MoreVisitsBanner />
+                  <TopDealers />
+                  <AttendanceCard />
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </>
+      }
     </main>
   );
 }

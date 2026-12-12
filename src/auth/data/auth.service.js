@@ -16,6 +16,11 @@ export const getlogin = async ({ username = "", encryptedPassword = "" }) => {
     });
 }
 
+export const getGoogleLogin = async (credential = "") => makeRequest("login/google", {
+    method: "POST",
+    body: { credential },
+});
+
 export const getOtp = async ({ email = "" }) => {
     return await makeRequest("forgotPassword", {
         method: "POST",

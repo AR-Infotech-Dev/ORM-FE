@@ -9,7 +9,8 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { FiArrowRight, FiUser } from "react-icons/fi";
 import Spinner from '@components/ui/Spinner';
 import { encryptLoginPassword } from "@auth/utils/loginEncryption";
-import { getlogin } from "@auth/data/auth.service";
+import { getGoogleLogin, getlogin } from "@auth/data/auth.service";
+import GoogleLoginButton from "./GoogleLoginButton";
 
 function LoginForm() {
   const navigate = useNavigate();
@@ -50,7 +51,7 @@ function LoginForm() {
       };
 
       saveAuthSession(session);
-      
+
       const permissions = await fetchUserPermissions(session.authid, session.user?.company_id || session.user?.default_company || "");
       const menus = await fetchMenuList({
         fallbackPermissions: permissions,
@@ -62,11 +63,25 @@ function LoginForm() {
       toast.success("Login success");
       navigate("/dashboard");
     } catch (error) {
-      console.log(error);
       toast.error(error.message);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleGoogleLogin = async (credential) => {
+    try {
+      setLoading(true);
+      const res = await getGoogleLogin(credential);
+      if (!res.success) { toast.error(res.message); return; }
+      const session = { user: res?.user, authid: getUserAuthId(res?.user) };
+      saveAuthSession(session);
+      const permissions = await fetchUserPermissions(session.authid, session.user?.company_id || session.user?.default_company || "");
+      const menus = await fetchMenuList({ fallbackPermissions: permissions, forceRefresh: true });
+      savePermissions(permissions); saveMenuList(menus); login(session);
+      toast.success("Login success"); navigate("/dashboard");
+    } catch (error) { toast.error(error.message || "Google login failed"); }
+    finally { setLoading(false); }
   };
 
   return (
@@ -83,7 +98,6 @@ function LoginForm() {
             name="username"
             placeholder="e.g. alex.nexus"
             value={form.username}
-            // autoComplete="username"
             onChange={handleChange}
           />
           <FiUser className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400" size={12} />
@@ -114,6 +128,8 @@ function LoginForm() {
       <button type="submit" className="auth-buttons flex h-8 w-full items-center justify-center gap-1.5 rounded bg-[#2563eb] text-xs font-semibold text-white shadow-sm transition hover:bg-[#1d5f98] disabled:cursor-not-allowed disabled:opacity-70 auth-buttons">
         {loading ? <Spinner /> : <>Sign In <FiArrowRight size={13} /></>}
       </button>
+      <div className="flex items-center gap-2 py-0.5 text-[10px] text-slate-400"><span className="h-px flex-1 bg-slate-200" />OR<span className="h-px flex-1 bg-slate-200" /></div>
+      <GoogleLoginButton onCredential={handleGoogleLogin} disabled={loading} />
       <p className="auth-login-help text-center text-[10px] text-slate-500">
         Don&apos;t have an account? <span className="auth-login-link font-medium text-blue-600">Contact administrator</span>
       </p>

@@ -29,19 +29,26 @@ function UserProfilePage() {
         onSave={handleSave}
       />
 
-      <ProfileDetailsPanel
-        profile={profile}
-        onChange={handleChange}
-      />
+      <div className="grid grid-cols-5 grid-rows-5 gap-4">
+        <div className="col-span-3 row-span-5">
+          <ProfileDetailsPanel
+            profile={profile}
+            onChange={handleChange}
+          />
+        </div>
+        <div className="col-span-2 row-span-5 col-start-4">
+          <ProfilePasswordPanel
+            passwordForm={passwordForm}
+            visiblePasswords={visiblePasswords}
+            changingPassword={changingPassword}
+            onPasswordChange={handlePasswordChange}
+            onTogglePasswordVisibility={togglePasswordVisibility}
+            onChangePassword={handleChangePassword}
+          />
+        </div>
+      </div>
 
-      <ProfilePasswordPanel
-        passwordForm={passwordForm}
-        visiblePasswords={visiblePasswords}
-        changingPassword={changingPassword}
-        onPasswordChange={handlePasswordChange}
-        onTogglePasswordVisibility={togglePasswordVisibility}
-        onChangePassword={handleChangePassword}
-      />
+
     </section>
   );
 }

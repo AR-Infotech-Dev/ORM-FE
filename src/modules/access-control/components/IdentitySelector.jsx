@@ -5,7 +5,7 @@ import { makeRequest } from "../../../api/httpClient";
 import { getInitials } from "../data/helper";
 import SpinnerIllustration from "@/components/ui/SpinnerIllustration";
 
-function IdentitySelector({ companyId, selectedIdentity, onSelect }) {
+function IdentitySelector({ selectedIdentity, onSelect }) {
   const requestVersion = useRef(0);
   const [identities, setIdentities] = useState([]);
   const [searchText, setSearchText] = useState("");
@@ -22,7 +22,6 @@ function IdentitySelector({ companyId, selectedIdentity, onSelect }) {
           status: "active",
           page: 1,
           searchText: text,
-          ...(companyId ? { company_id: companyId } : {}),
         },
       });
 
@@ -34,7 +33,16 @@ function IdentitySelector({ companyId, selectedIdentity, onSelect }) {
         return;
       }
 
-      const nextIdentities = (res.data || []).map(role => ({...role, id: role.roleID, name: role.roleName, initials: getInitials(role.roleName), badge: 'ROLE', email: role.user_count + ' users', companyLabel: role.company_name})).filter(role => role.name.toLowerCase().includes(text.toLowerCase()) || role.companyLabel?.toLowerCase().includes(text.toLowerCase()));
+      const nextIdentities = (res.data || [])
+        .map(role => ({
+          ...role,
+          id: role.roleID,
+          name: role.roleName,
+          initials: getInitials(role.roleName),
+          badge: 'ROLE',
+          email: role.company_name || (Number(role.company_id) === 0 ? 'Global role' : `Company ${role.company_id}`),
+        }))
+        .filter(role => role.name.toLowerCase().includes(text.toLowerCase()));
       setIdentities(nextIdentities);
     } catch (error) {
       toast.error(error.message || "Error while fetching roles");
@@ -51,7 +59,7 @@ function IdentitySelector({ companyId, selectedIdentity, onSelect }) {
     }, searchText.trim() ? 350 : 0);
 
     return () => { window.clearTimeout(timeout); requestVersion.current++; };
-  }, [companyId, searchText]);
+  }, [searchText]);
 
   const countLabel = useMemo(() => {
     if (loading) return "Loading...";
@@ -85,7 +93,7 @@ function IdentitySelector({ companyId, selectedIdentity, onSelect }) {
             id="access-identity-search"
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
-            placeholder="Role or company..."
+            placeholder="Search role..."
             className="min-w-0 flex-1 border-0 bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400"
           />
         </div>
@@ -104,8 +112,8 @@ function IdentitySelector({ companyId, selectedIdentity, onSelect }) {
           {!loading && identities.map((identity) => (
             <button
               type="button"
-              key={`${identity.company_id}:${identity.id}`}
-              className={`flex w-full items-center gap-3 rounded-md border px-3 py-2 text-left transition-colors ${selectedIdentity?.id === identity.id && selectedIdentity?.company_id === identity.company_id
+              key={identity.id}
+              className={`flex w-full items-center gap-3 rounded-md border px-3 py-2 text-left transition-colors ${selectedIdentity?.id === identity.id
                   ? "border-blue-200 bg-blue-50"
                   : "border-slate-200 bg-white hover:bg-slate-50"
                 }`}
@@ -117,15 +125,11 @@ function IdentitySelector({ companyId, selectedIdentity, onSelect }) {
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-xs font-semibold text-slate-700">{identity.name}</span>
                 <span className="block truncate text-[11px] text-slate-500">{identity.email}</span>
-                <span className="block truncate text-[10px] font-medium text-slate-400">
-                  {identity.companyLabel || "-"}
-                </span>
               </span>
               <span className="flex shrink-0 flex-col items-end gap-1">
                 <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-bold uppercase text-emerald-700">
                   {identity.badge}
                 </span>
-                {/* <span className="max-w-[72px] truncate text-[10px] text-slate-400">{identity.companyLabel}</span> */}
               </span>
             </button>
           ))}

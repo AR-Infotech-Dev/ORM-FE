@@ -4,6 +4,7 @@ import { clearAuthSession, getCurrentSession } from "@auth/utils/authStorage";
 import { hideGlobalLoader, showGlobalLoader } from "@context/loaderStore";
 
 const isSuperAdminSession = () => getCurrentSession()?.user?.role_slug === "super_admin";
+const hasSelectedCompany = () => Boolean(getCurrentSession()?.user?.company_id);
 
 const isCompanyIdKey = (key = "") => String(key).toLowerCase() === "company_id";
 
@@ -43,7 +44,7 @@ const stripCompanyIdFilterRows = (value) => {
 };
 
 const stripCompanyIdForSuperAdmin = (payload, url, method) => {
-  if (!isSuperAdminSession() || !shouldBypassCompanyIdFilter(url, method) || !payload) return payload;
+  if (!isSuperAdminSession() || hasSelectedCompany() || !shouldBypassCompanyIdFilter(url, method) || !payload) return payload;
 
   if (typeof payload === "string") {
     try {
@@ -65,7 +66,7 @@ export const makeRequest = async (url, options = {}) => {
       body = null,
       params = null,
       onUploadProgress = null,
-      timeout = 10000,
+      timeout = 20000,
       responseType = "json",
     } = options;
     const isFormData = typeof FormData !== "undefined" && body instanceof FormData;

@@ -1,6 +1,5 @@
 function UserTableRow({ row, index, columns, table }) {
   const rowKey = table.getRowIdentifier(row) ?? row?.name ?? index;
-
   return (
     <tr key={rowKey} className={`group`}>
       {columns.map((column) => (

@@ -17,18 +17,18 @@ const CompanyMasterModulePage = lazy(() => import("@modules/company-master/Compa
 const AccessControlModulePage = lazy(() => import("@modules/access-control/AccessControlModulePage"));
 const UserProfilePage = lazy(() => import("@modules/profile/UserProfilePage"));
 const CompanySettingModulePage = lazy(() => import("@modules/company-setting/CompanySettingModulePage"));
-const ClinicSettingModulePage = lazy(() => import("@modules/clinic-settings/ClinicSettingModulePage"));
+const UserRoleModulePage = lazy(() => import("@modules/user-role/UserRoleModulePage"));
 
-const PatientsModulePage = lazy(() => import("@modules/patients/PatientsModulePage"));
-const DoctorsModulePage = lazy(() => import("@modules/doctors/DoctorsModulePage"));
-const UserRoleMasterPage = lazy(() => import("@modules/user-role/UserRoleModulePage"));
-const MedicineMasterPage = lazy(() => import("@modules/medicine-master/MedicineModulePage"));
-const TestModulePage = lazy(() => import("@modules/test-master/TestModulePage"));
-const LabModulePage = lazy(() => import("@modules/lab/LabModulePage"));
+const ProductModulePage = lazy(() => import("@modules/products/ProductModulePage"));
+const DealerModulePage = lazy(() => import("@modules/dealer/DealerModulePage"));
+const MyTeamsModulePage = lazy(() => import("@modules/myTeams/MyTeamsModulePage"));
+const OrdersBookingPage = lazy(() => import("@modules/orders/booking/OrdersBookingPage"));
+const OrdersConfirmationPage = lazy(() => import("@modules/orders/confirmation/OrdersConfirmationPage"));
+const OrdersReadyStockPage = lazy(() => import("@modules/orders/ready-stock/OrdersModulePage"));
+const OrdersDispatchPage = lazy(() => import("@modules/orders/dispatch/DispatchModulePage"));
+const AccountsApprovalPage = lazy(() => import("@modules/orders/account-approval/AccountsApprovalPage"));
 
-// const LabModulePage = lazy(() => import("@modules/lab/LabModulePage"));
-const DepartmentsModulePage= lazy(() => import("@modules/departments/DepartmentsModulePage"));
-const AppointmentModulePage = lazy( () => import("@modules/appointment/AppointmentModulePage") );
+
 const withPermission = (menuId, element) => (
   <PermissionRoute menuId={menuId}>{element}</PermissionRoute>
 );
@@ -45,15 +45,16 @@ const menuRouteComponents = {
   "/access-control": AccessControlModulePage,
   "/company-setting": CompanySettingModulePage,
 
-  "/clinic-settings": ClinicSettingModulePage,
-  "/patients": PatientsModulePage,
-  "/doctors": DoctorsModulePage,
-  "/users-roles": UserRoleMasterPage,
-  "/medicine-master": MedicineMasterPage,
-  // "/lab": LabModulePage,
-  "/departments": DepartmentsModulePage,
-  "/appointments": AppointmentModulePage,
-  "/test-master":TestModulePage,
+  "/dealers": DealerModulePage,
+  "/products": ProductModulePage,
+  "/product": ProductModulePage,
+  "/teams": MyTeamsModulePage,
+  "/user-role": UserRoleModulePage,
+  "/orders/booking": OrdersBookingPage,
+  "/orders/confirmation": OrdersConfirmationPage,
+  "/orders/ready-stock": OrdersReadyStockPage,
+  "/orders/dispatch": OrdersDispatchPage,
+  "/orders/accounts-approval": AccountsApprovalPage,
 };
 
 function DefaultMenuRedirect() {
@@ -162,7 +163,6 @@ function MainRoutes() {
         .filter(Boolean),
     [menus]
   );
-
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>

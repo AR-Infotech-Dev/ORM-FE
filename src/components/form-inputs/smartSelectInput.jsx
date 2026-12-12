@@ -76,6 +76,7 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
   const transientOptionRef = useRef(null);
   const requestIdRef = useRef(0);
   const fetchingRef = useRef(false);
+  const initialOptionsLoadedRef = useRef(false);
   const usesRemoteSearch = type !== 'category' && remoteSearch;
   const effectiveSearchColumns = check || (type === 'customer'
     ? 'name,mobile_no,email,contact_person,customer_products'
@@ -179,15 +180,16 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
     }
   };
 
-  // Fetch once on mount
+  // Keep the dropdown empty initially. The initial list is loaded only when the user focuses the control.
   useEffect(() => {
-    const cachedOptions = cache ? cacheStore.get(key) : null;
-    if (cachedOptions) {
-      setOptions(cachedOptions);
-      return;
-    }
-
-    if (preload || (cache && !usesRemoteSearch)) {
+    if (preload) {
+      const cachedOptions = cache ? cacheStore.get(key) : null;
+      if (cachedOptions) {
+        setOptions(cachedOptions);
+        initialOptionsLoadedRef.current = true;
+        return;
+      }
+      initialOptionsLoadedRef.current = true;
       const recent = localStorage.getItem(`recent_${key}`);
       if (recent) setOptions(normalizeOptions(JSON.parse(recent)));
       else fetchOptions();
@@ -406,6 +408,18 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
     setOptions([]);
     fetchOptions(0, searchText, { replace: true });
   };
+
+  const handleInputFocus = () => {
+    if (isLocked) return;
+
+    setShowDropdown(true);
+
+    if (initialOptionsLoadedRef.current || fetchingRef.current) return;
+
+    initialOptionsLoadedRef.current = true;
+    setPage(0);
+    fetchOptions(0, "", { replace: true });
+  };
   // const handleNew = (rowData) => {
 
   //     // check type
@@ -482,7 +496,7 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
       )}
       <div ref={containerRef} className="relative w-full">
         {multi ? (
-          <div onClick={() => { if (!isLocked) { setShowDropdown(true); inputRef.current?.focus(); } }}
+          <div onClick={() => { if (!isLocked) { handleInputFocus(); inputRef.current?.focus(); } }}
             aria-disabled={isLocked}
             className={`flex min-h-[34px] w-full flex-wrap gap-1 rounded border bg-gray-100 px-3 py-1.5 text-sm transition-all focus-within:outline-none focus-within:ring-2 focus-within:ring-purple-100 ${isLocked ? "cursor-not-allowed opacity-70" : ""} ${error ? "border-red-400 text-red-600" : "border-gray-50 text-gray-600"}`}>
             {internalValue.map((v, i) => (
@@ -507,9 +521,10 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
                   onObjectSelect?.({});
                 }
               }}
-              className="border-gray-50 text-gray-600 bg-gray-200 min-w-[120px] flex-grow border-none bg-transparent text-sm outline-none focus:outline-none"
+              className="border-gray-200 text-gray-600 min-w-[120px] flex-grow border-none bg-transparent text-sm outline-none focus:outline-none"
               value={inputValue}
               onChange={(e) => !isLocked && setInputValue(e.target.value)}
+              onFocus={handleInputFocus}
               disabled={isLocked}
               readOnly={isLocked}
               placeholder={internalValue.length ? '' : placeholder}
@@ -525,11 +540,11 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
               ref={inputRef}
               value={inputValue || internalValue?.label || ''}
               onChange={(e) => !isLocked && setInputValue(e.target.value)}
-              onFocus={() => !isLocked && setShowDropdown(true)}
+              onFocus={handleInputFocus}
               placeholder={placeholder}
               disabled={isLocked}
               readOnly={isLocked}
-              className={`w-full rounded border border-gray-50 text-gray-600 bg-gray-100 px-3 py-1.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:opacity-70 ${error ? "border-red-400 text-red-600" : "border-gray-50 text-gray-600"}`}
+              className={`w-full rounded border border-gray-300 text-gray-700 bg-white px-3 py-1.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:opacity-70 ${error ? "border-red-400 text-red-600" : "border-gray-50 text-gray-600"}`}
             />
             {internalValue && !isLocked && (
               <button type="button" onClick={handleClear}

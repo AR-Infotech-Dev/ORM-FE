@@ -1,0 +1,168 @@
+/*
+ * Flowups ORM application theme.
+ *
+ * This file is intentionally imported last. It is the single visual contract
+ * for app chrome and shared surfaces. Use semantic variables below in new
+ * module CSS instead of adding module-specific colour values.
+ */
+:root {
+  /* Flowups blue scale: aliases keep legacy modules and Tailwind utilities aligned. */
+  --brand-primary: var(--primary-600);
+  --brand-primary-hover: var(--primary-700);
+  --brand-primary-soft: var(--primary-50);
+  --brand-primary-subtle: var(--primary-100);
+  --brand-primary-border: var(--primary-200);
+  --brand-primary-icon: var(--primary-500);
+
+  --app-canvas: var(--surface-page);
+  --app-content-bg: #f5faff;
+  --app-panel-bg: var(--surface-base);
+  --app-panel-muted: var(--surface-soft);
+  --app-border: var(--border-soft);
+  --app-border-strong: var(--border-strong);
+  --app-text: var(--text-primary);
+  --app-text-muted: var(--text-secondary);
+  --focus-ring: rgba(37, 99, 235, 0.28);
+
+  /* Semantic colours stay reserved for state and should not be used as brand colours. */
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --info: var(--primary-600);
+  --info-soft: var(--primary-50);
+}
+
+/* Application chrome ----------------------------------------------------- */
+.app-shell,
+.app-frame,
+.main-frame {
+  background: var(--app-canvas);
+}
+
+.main-frame {
+  border-left-color: var(--app-border);
+}
+
+.sidebar {
+  background: var(--app-panel-bg);
+  border-right: 1px solid var(--app-border);
+}
+
+.sidebar-brand {
+  border-bottom: 1px solid var(--app-border);
+}
+
+.sidebar-group-title {
+  color: var(--app-text-muted);
+}
+
+.sidebar-item {
+  color: var(--app-text);
+  background: transparent;
+}
+
+.sidebar-item:hover {
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+}
+
+.sidebar-item.active,
+.sidebar-item.active-soft,
+.sidebar-item.active:hover {
+  color: var(--brand-primary);
+  background: var(--brand-primary-subtle);
+  border-left-color: var(--brand-primary);
+  border-right-color: transparent;
+  border-radius: 0 6px 6px 0;
+  box-shadow: inset 0 0 0 1px var(--brand-primary-border);
+}
+
+.topbar {
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-panel-bg);
+}
+
+.topbar-company,
+.topbar-chip,
+.workspace-mark-icon {
+  color: var(--brand-primary);
+  border-color: var(--brand-primary-border);
+  background: var(--brand-primary-soft);
+}
+
+.topbar-company svg {
+  color: var(--brand-primary) !important;
+}
+
+.topbar-utility,
+.topbar-profile,
+.search-box,
+.top-link,
+.profile-dropdown {
+  border-color: var(--app-border);
+  background: var(--app-panel-bg);
+}
+
+.top-link.accent,
+.gradient-button {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary);
+}
+
+.top-link.accent:hover,
+.gradient-button:hover {
+  border-color: var(--brand-primary-hover);
+  background: var(--brand-primary-hover);
+}
+
+.topbar-profile-ring,
+.sync-ring {
+  color: #fff;
+  background: var(--brand-primary);
+}
+
+/* Module content --------------------------------------------------------- */
+.content-area {
+  border-top: 0;
+  background: var(--app-content-bg);
+}
+
+.module-controls-card,
+.module-table-panel,
+.module-table-footer,
+.module-table-panel table,
+.table-card {
+  background: var(--app-panel-bg);
+}
+
+.module-page-description,
+.results-text {
+  color: var(--app-text-muted);
+}
+
+.module-controls-card,
+.module-table-panel,
+.module-table-footer {
+  border-color: var(--app-border);
+}
+
+.table-card .premium-table-header th {
+  background: var(--app-panel-muted);
+  color: var(--app-text);
+}
+
+.table-card .premium-table-header th:hover {
+  background: var(--brand-primary-soft);
+}
+
+.table-card .premium-table-header th.is-sorted {
+  color: var(--brand-primary);
+  background: var(--brand-primary-subtle);
+}
+
+/* Shared controls -------------------------------------------------------- */
+.ghost-button:hover,
+.ghost-button.primary:hover,

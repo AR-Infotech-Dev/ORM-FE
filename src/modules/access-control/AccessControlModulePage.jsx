@@ -11,7 +11,6 @@ function AccessControlModulePage() {
   const {
     canEdit,
     saving,
-    currentCompanyId,
     selectedIdentity,
     setSelectedIdentity,
     loadingMenus,
@@ -29,7 +28,7 @@ function AccessControlModulePage() {
     <>
       <ModulePageLayout
         title="Access Control Management"
-        description="Manage role permissions. Changes apply to every user with that role in the selected company."
+        description="Manage role permissions once. Changes apply to users with that role across all companies."
         controls={
           <div className="absolute right-6 top-7 flex gap-2">
             <button
@@ -61,7 +60,6 @@ function AccessControlModulePage() {
         <div className="mt-1 grid min-h-full grid-cols-1 gap-1.5 xl:grid-cols-[290px_minmax(0,1fr)]">
           <fieldset disabled={saving} className="min-w-0">
           <IdentitySelector
-            companyId={currentCompanyId}
             selectedIdentity={selectedIdentity}
             onSelect={setSelectedIdentity}
           />
