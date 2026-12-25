@@ -1,3 +1,4 @@
+import { useModuleMenu } from '@shared/useModuleMenu';
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import { CalendarDays, PackageCheck, Save, ShoppingBag, Truck, X } from "lucide-react";
@@ -46,6 +47,7 @@ const SummaryMetric = ({ icon: Icon, label, value, tone = "slate" }) => {
 };
 
 function DispatchForm({ isOpen, onClose, sourceOrder, selectedDispatch, onAfterSave }) {
+  const { formLabel } = useModuleMenu();
   const isCreateMode = Boolean(sourceOrder?.order_id) && !selectedDispatch?.dispatch_id;
   const [header, setHeader] = useState({ dispatch_date: todayValue(), dispatch_status: "dispatched" });
   const [order, setOrder] = useState(null);
@@ -142,7 +144,7 @@ function DispatchForm({ isOpen, onClose, sourceOrder, selectedDispatch, onAfterS
     <FlyoutPanel
       isOpen={isOpen}
       onClose={onClose}
-      title={isCreateMode ? "Create Dispatch" : "Dispatch Details"}
+      title={isCreateMode ? "Create " + (formLabel || "Dispatch") : (formLabel || "Dispatch") + " Details"}
       subtitle={order?.order_no ? `${order.order_no} • ${order.customer_name || "Customer"}` : "Dispatch ready stock"}
       panelClassName="!w-[1180px] max-w-full"
       closeButton={<button className="flyout-close" onClick={onClose} aria-label="Close panel"><X size={18} /></button>}

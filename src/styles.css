@@ -1706,6 +1706,8 @@ button {
   z-index: 0;
 }
 
+.view-switch[data-view='grid']::before,
+.view-switch[data-view='tab']::before,
 .view-switch[data-view='kanban']::before {
   transform: translateX(100%);
 }

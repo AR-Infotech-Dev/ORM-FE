@@ -87,10 +87,7 @@ function FlyoutPanel ({
 
   return (
     <>
-      <div
-        className={`flyout-overlay ${isOpen ? 'open' : 'close'}`}
-        onClick={event => event.stopPropagation()}
-      >
+      <div className={`flyout-overlay ${isOpen ? 'open' : 'close'}`} onClick={event => event.stopPropagation()} >
         <aside
           className={`flyout-panel ${
             isOpen ? 'open' : 'close'
@@ -106,10 +103,7 @@ function FlyoutPanel ({
             }
           }}
         >
-          <div
-            className='overlay_header rounded-t-sm bg-gradient-to-r! from-[#e3f5f1] to-[#f7f9f90c]'
-            aria-busy={showHeaderProgress}
-          >
+          <div className='overlay_header rounded-t-sm bg-gradient-to-r! from-[#e3f5f1] to-[#f7f9f90c]' aria-busy={showHeaderProgress} >
             <div className='ws_container'>
               <h2 className='page_title'>{content.title}</h2>
               <div className='flex gap-1 items-center'>
@@ -120,11 +114,7 @@ function FlyoutPanel ({
               </div>
             </div>
             {showHeaderProgress && (
-              <div
-                className='flyout-header-progress'
-                role='progressbar'
-                aria-label='Loading flyout data'
-              >
+              <div className='flyout-header-progress' role='progressbar' aria-label='Loading flyout data' >
                 <LinearProgress isLoading />
               </div>
             )}

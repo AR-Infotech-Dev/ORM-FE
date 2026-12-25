@@ -1,3 +1,4 @@
+import { useModuleMenu } from '@shared/useModuleMenu';
 import { X } from "lucide-react";
 import FlyoutPanel from "../../../components/ui/FlyoutPanel";
 import ActionButton from "../../../components/ui/ActionButton";
@@ -7,6 +8,7 @@ import { menuMasterSchema } from "../data/module.schema";
 import { useMenuForm } from "../hooks/useMenuForm";
 
 function MenuForm({ isOpen, onClose, selectedMenu, onAfterSave, menu_id: permissionMenuId }) {
+  const { formLabel } = useModuleMenu();
   const {
     loading,
     fetchingMenu,
@@ -29,7 +31,7 @@ function MenuForm({ isOpen, onClose, selectedMenu, onAfterSave, menu_id: permiss
       isOpen={isOpen}
       loading={fetchingMenu}
       onClose={handleClose}
-      title={selectedMenu ? "Edit Menu" : "Create Menu"}
+      title={(selectedMenu ? 'Edit ' : 'Create ') + (formLabel || 'Menu')}
       panelClassName="!w-[540px] max-w-full"
       closeButton={
         <button className="flyout-close" onClick={handleClose}>

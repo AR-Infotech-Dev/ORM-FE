@@ -1,3 +1,4 @@
+import { useModuleMenu } from "@shared/useModuleMenu";
 import { useEffect, useState } from "react";
 import { myTeamsModuleSchema } from "./data/module.schema";
 import { useMyTeamsTableConfig } from "./hooks/useMyTeamsTableConfig";
@@ -18,6 +19,7 @@ import TeamAlertsCard from "./components/TeamAlertsCard";
 
 
 function MyTeamsModulePage({ menu_id }) {
+  const { title, description } = useModuleMenu(myTeamsModuleSchema);
 
   const resolvedMenuID = menu_id || myTeamsModuleSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
@@ -58,8 +60,8 @@ function MyTeamsModulePage({ menu_id }) {
   return (
     <>
       <ModulePageLayout
-        title={myTeamsModuleSchema.title}
-        description={myTeamsModuleSchema.description}
+        title={title}
+        description={description}
         controls={
           <ModuleControls
             canCreate={false}

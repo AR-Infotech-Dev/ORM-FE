@@ -43,3 +43,6 @@ export const saveUser = async ({ mode, userID, formData }) => {
         body: JSON.stringify(formData),
     });
 };
+
+export const getUserGroups = body =>
+    makeRequest(usersModuleSchema.api.list + "/tally-groups", { method: "POST", body });

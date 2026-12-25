@@ -1,3 +1,4 @@
+import { useModuleMenu } from "@shared/useModuleMenu";
 import { useEffect, useState } from "react";
 
 import { useModuleFilters } from "../../store/hooks";
@@ -17,6 +18,7 @@ import { useCompanyMasterTableConfig } from "./hooks/useCompanyMasterTableConfig
 import { Upload } from "lucide-react";
 
 function CompanyMasterModulePage({ menu_id }) {
+  const { title, description } = useModuleMenu(companyMasterSchema);
   const resolvedMenuID = menu_id || companyMasterSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
   const [selectedCompany, setSelectedCompany] = useState(null);
@@ -88,8 +90,8 @@ function CompanyMasterModulePage({ menu_id }) {
   return (
     <>
       <ModulePageLayout
-        title={companyMasterSchema.title}
-        description={companyMasterSchema.description}
+        title={title}
+        description={description}
         controls={
           <ModuleControls
             canCreate={permissions.canAdd}

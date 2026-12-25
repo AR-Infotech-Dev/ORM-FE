@@ -1,3 +1,4 @@
+import { useModuleMenu } from '@shared/useModuleMenu'
 import { X } from 'lucide-react'
 import FlyoutPanel from '@components/ui/FlyoutPanel'
 import ActionButton from '@components/ui/ActionButton'
@@ -9,6 +10,7 @@ import { useAuth } from '@/auth/components/AuthProvider'
 import ModuleHistory from '@/components/ui/ModuleHistory'
 
 function DealerForm ({ isOpen, onClose, selectedDealer, onAfterSave, menu_id }) {
+  const { formLabel } = useModuleMenu()
   const {
     loading,
     fetchingDealer,
@@ -17,6 +19,7 @@ function DealerForm ({ isOpen, onClose, selectedDealer, onAfterSave, menu_id }) 
     handleClose,
     handleChange,
     handleSave,
+    handleTallySync,
     handleAuthorizeDealer
   } = useDealerForm({ isOpen, onClose, selectedDealer, onAfterSave })
   const { loggedInUser } = useAuth()
@@ -56,7 +59,22 @@ function DealerForm ({ isOpen, onClose, selectedDealer, onAfterSave, menu_id }) 
     <FlyoutPanel
       isOpen={isOpen}
       onClose={handleClose}
-      title={selectedDealer ? 'Edit Dealer' : 'Create Dealer'}
+      title={(selectedDealer ? 'Edit ' : 'Create ') + (formLabel || 'Dealer')}
+      subtitle={
+        <>
+          <span
+            className={`rounded-md px-2 py-1 text-semibold bg-${
+              formData.synced_to_tally === 'y' ? 'green' : 'red'
+            }-100 text-${
+              formData.synced_to_tally === 'y' ? 'green' : 'red'
+            }-400`}
+          >
+            {formData.synced_to_tally === 'y'
+              ? 'Tally synced'
+              : 'Tally sync pending'}
+          </span>
+        </>
+      }
       loading={fetchingDealer}
       closeButton={
         <button
@@ -107,14 +125,26 @@ function DealerForm ({ isOpen, onClose, selectedDealer, onAfterSave, menu_id }) 
               </>
             )}
           {formData.approval_status !== 'pending' && (
-            <ActionButton
-              className={loading ? 'bg-purple-200 cursor-not-allowed' : ''}
-              disabled={loading || fetchingDealer}
-              variant='flyoutPrimary'
-              onClick={handleSave}
-            >
-              {loading || fetchingDealer ? <Spinner /> : null} Save
-            </ActionButton>
+            <>
+              <ActionButton
+                className={loading ? 'bg-purple-200 cursor-not-allowed' : ''}
+                disabled={loading || fetchingDealer}
+                variant='flyoutPrimary'
+                onClick={handleSave}
+              >
+                {loading || fetchingDealer ? <Spinner /> : null} Save
+              </ActionButton>
+              {formData.synced_to_tally === 'n' && (
+                <ActionButton
+                  disabled={loading || fetchingDealer}
+                  variant='flyoutPrimary'
+                  onClick={handleTallySync}
+                  className='bg-orange-100! text-orange-400! border-none!'
+                >
+                  {loading || fetchingDealer ? <Spinner /> : null} Sync to tally
+                </ActionButton>
+              )}
+            </>
           )}
         </div>
       }

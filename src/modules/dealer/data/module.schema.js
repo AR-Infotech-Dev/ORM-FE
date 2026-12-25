@@ -26,6 +26,10 @@ export const DealersModuleSchema = {
     definitions: '/system/getDefinations',
     definitionsFallback: '/system/getstructure'
   },
+  tabs: [
+    { key: 'assigned', label: 'Assigned' },
+    { key: 'all', label: 'All' }
+  ],
   definitionRequest: {
     menuIDField: 'menu_id',
     modelNameField: 'model_name',
@@ -50,6 +54,7 @@ export const DealersModuleSchema = {
       email: null,
       gstin: null,
       credit_limit: null,
+      credit_days: '30',
       assigned_salesman: null,
       dealer_type: null,
       pan_number: null,
@@ -177,14 +182,16 @@ export const DealersModuleSchema = {
               values.approval_status === 'confirmed'
           },
           {
-            name: 'status',
-            label: 'Status',
+            name: 'credit_days',
+            label: 'Credit days',
+            type: 'number',
+            placeholder: 'Select credit days',
             required: false,
-            type: 'radio',
-            options: [
-              { value: 'active', label: 'Active' },
-              { value: 'inactive', label: 'Inactive' }
-            ]
+            gridSpan: 6,
+            visibleWhen: (values, oldValues, mode, user) =>
+              ['admin', 'super_admin'].includes(user.role_slug) ||
+              values.approval_status === 'confirmed',
+            min: 0
           }
         ]
       },
@@ -198,6 +205,22 @@ export const DealersModuleSchema = {
             type: 'textarea',
             placeholder: 'Enter address',
             rows: 4
+          }
+        ]
+      },
+      {
+        columns: 1,
+        fields: [
+          {
+            name: 'status',
+            label: 'Status',
+            required: false,
+            type: 'radio',
+            gridSpan: 6,
+            options: [
+              { value: 'active', label: 'Active' },
+              { value: 'inactive', label: 'Inactive' }
+            ]
           }
         ]
       }

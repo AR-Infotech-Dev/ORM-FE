@@ -1,3 +1,4 @@
+import { useModuleMenu } from "@shared/useModuleMenu";
 import { useEffect, useState } from "react";
 
 import { useModuleFilters } from "../../store/hooks";
@@ -15,6 +16,7 @@ import { useMenuMasterFilters } from "./hooks/useMenuMasterFilters";
 import { useMenuMasterModule } from "./hooks/useMenuMasterModule";
 
 function MenuMasterModulePage({ menu_id }) {
+  const { title, description } = useModuleMenu(menuMasterSchema);
   const resolvedMenuID = menu_id || menuMasterSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
   const [selectedMenu, setSelectedMenu] = useState(null);
@@ -45,8 +47,8 @@ function MenuMasterModulePage({ menu_id }) {
   return (
     <>
       <ModulePageLayout
-        title={menuMasterSchema.title}
-        description={menuMasterSchema.description}
+        title={title}
+        description={description}
         controls={
           <ModuleControls
             canCreate={permissions.canAdd}

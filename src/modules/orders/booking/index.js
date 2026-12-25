@@ -1,1 +1,1 @@
-﻿export { default as OrdersBookingPage } from "./OrdersBookingPage";
+﻿export { default as OrdersBookingPage } from './OrdersBookingPage'

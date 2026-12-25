@@ -1,3 +1,5 @@
+import { useUserGroups } from "./useUserGroups";
+import { useAuth } from "@/auth/components/AuthProvider";
 import { toast } from "react-toastify";
 import { useEffect, useState } from "react";
 import { getUserIdentifier, normalizeUserData, generateCredentials } from "../utils/users.utils";
@@ -5,12 +7,15 @@ import { getUserDetails, saveUser } from "../data/users.service";
 import { usersModuleSchema } from "../data/module.schema";
 
 export const useUserForm = ({ isOpen, onClose, onAfterSave, selectedUser }) => {
+    const { loggedInUser } = useAuth();
+    const companyId = loggedInUser?.company_id || null;
     const [loading, setLoading] = useState(false);
     const [fetchingUser, setFetchingUser] = useState(false);
     const [formData, setFormData] = useState(usersModuleSchema.form.initialValues);
     const [errors, setErrors] = useState({});
     const mode = selectedUser ? "edit" : "create";
     const userID = getUserIdentifier(selectedUser);
+    const mapping = useUserGroups(formData, userID, setFormData);
 
     useEffect(() => {
         const fetchUserDetails = async () => {
@@ -29,9 +34,8 @@ export const useUserForm = ({ isOpen, onClose, onAfterSave, selectedUser }) => {
         };
         // EDIT MODE
         if (selectedUser && isOpen) { fetchUserDetails(); return; }
-        // CREATE MODE
-        setFormData(usersModuleSchema.form.initialValues);
-    }, [selectedUser, isOpen, userID]);
+        setFormData({ ...usersModuleSchema.form.initialValues, company_id: companyId });
+    }, [selectedUser, isOpen, userID, companyId]);
 
     const handleClose = () => {
         setFormData(usersModuleSchema.form.initialValues);
@@ -45,6 +49,9 @@ export const useUserForm = ({ isOpen, onClose, onAfterSave, selectedUser }) => {
             [name]: value,
         };
 
+        if (name === "company_id") nextData.reporting_to = null;
+        if (["roleID", "company_id"].includes(name)) nextData.tally_group = "";
+        if (name === "reporting_to" && !value) nextData.reporting_to = null;
         if ((name === "name" || name === "dateOfBirth") && nextData.name && nextData.dateOfBirth) {
             const credentials = generateCredentials(nextData.name, nextData.dateOfBirth);
             nextData = {
@@ -56,6 +63,10 @@ export const useUserForm = ({ isOpen, onClose, onAfterSave, selectedUser }) => {
         setFormData(nextData);
     };
     const handleSave = async () => {
+        if (mapping.enabled && formData.tally_group && formData.status !== "active") {
+            toast.error("Activate this user or remove the selected Tally groups.");
+            return;
+        }
         const result = usersModuleSchema.validationSchema.safeParse(formData);
         if (result.success == false) {
             const newErrors = {};
@@ -68,7 +79,11 @@ export const useUserForm = ({ isOpen, onClose, onAfterSave, selectedUser }) => {
         try {
             setErrors({});
             setLoading(true);
-            const res = await saveUser({ mode, userID, formData });
+            const payload = { ...formData };
+            if (mapping.enabled) {
+                payload.tally_group = String(formData.tally_group || "").split(",").filter(Boolean).map(Number);
+            } else delete payload.tally_group;
+            const res = await saveUser({ mode, userID, formData: payload });
             if (res.success) {
                 toast.success(
                     res?.message ||
@@ -88,10 +103,13 @@ export const useUserForm = ({ isOpen, onClose, onAfterSave, selectedUser }) => {
     };
 
     return {
+        mapping,
         loading,
         fetchingUser,
         formData,
-        errors,
+        errors: mapping.enabled && formData.tally_group && formData.status !== "active"
+            ? { ...errors, tally_group: "Set Status to Active to save the selected groups." }
+            : errors,
         handleClose,
         handleChange,
         handleSave,

@@ -193,8 +193,12 @@ function ModuleHistory ({
           const titleText = capitalize(`${getValue(item, rowConfig.titleKey)}`)
           const actor = getValue(item, rowConfig.actorKey)
           const date = getValue(item, rowConfig.dateKey)
-          const description = formatString(`${formatString( item.field_name )} \n${item.old_label || ''} to ${item.new_label}`)
-          const itemKey = getValue(item, rowConfig.idKey) || `${recordId}-${date || 'history'}-${index}`
+          const description = `${formatString(item.field_name)} \n${
+            item.old_label || ''
+          }   to ${item.new_label}`
+          const itemKey =
+            getValue(item, rowConfig.idKey) ||
+            `${recordId}-${date || 'history'}-${index}`
 
           return (
             <article
@@ -218,8 +222,16 @@ function ModuleHistory ({
                 </p>
               )}
               {description && (
-                <p className='mt-1 whitespace-pre-wrap text-sm text-slate-700 bg-slate-100 p-1 rounded-sm'>
-                  {formatValue(description)}
+                <p className='mt-1 whitespace-pre-wrap text-justify text-sm text-slate-700 bg-gray-50 p-1 rounded-sm'>
+                  <span>{formatString(item.field_name)}</span>
+                  <br />
+                  <span className='line-through bg-orange-100'>
+                    {formatString(item.old_label)}
+                  </span>
+                  {item.new_label && ' to '}
+                  <span className='bg-green-100'>
+                    {formatString(item.new_label)}
+                  </span>
                 </p>
               )}
 

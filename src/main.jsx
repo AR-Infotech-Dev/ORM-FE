@@ -7,6 +7,7 @@ import "./styles/flyout-form.css";
 import "./styles/auth.css";
 import "./styles/theme-overrides.css";
 import "./styles/orm-theme.css";
+import "./styles/swal.css";
 
 document.documentElement.setAttribute("data-theme", "light");
 document.documentElement.style.colorScheme = "light";

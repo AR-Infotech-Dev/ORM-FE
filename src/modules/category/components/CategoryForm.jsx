@@ -1,3 +1,4 @@
+import { useModuleMenu } from '@shared/useModuleMenu'
 import { X } from 'lucide-react'
 import FlyoutPanel from '@components/ui/FlyoutPanel'
 import ActionButton from '@components/ui/ActionButton'
@@ -16,6 +17,7 @@ function CategoryForm ({
   onAfterSave,
   menu_id
 }) {
+  const { formLabel } = useModuleMenu()
   const {
     loading,
     fetchingCategory,
@@ -48,7 +50,7 @@ function CategoryForm ({
       isOpen={isOpen}
       loading={fetchingCategory}
       onClose={handleClose}
-      title={selectedCategory ? 'Edit Category' : 'Create Category'}
+      title={(selectedCategory ? 'Edit ' : 'Create ') + (formLabel || 'Category')}
       closeButton={
         <button
           className='flyout-close'

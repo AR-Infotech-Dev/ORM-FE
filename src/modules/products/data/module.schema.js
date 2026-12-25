@@ -22,6 +22,10 @@ export const productsModuleSchema = {
     list: '/products',
     delete: '/products/delete',
     create: '/products/create',
+    tallyStockSync: '/products/tally/stock-sync',
+    tallyItemCode: '/products/tally/item-code',
+    tallyImport: '/products/tally/import',
+    tallyPreview: '/products/tally/preview',
     edit: '/products',
     definitions: '/system/getDefinations',
     definitionsFallback: '/system/getstructure'
@@ -85,6 +89,7 @@ export const productsModuleSchema = {
       track_stock: 'no',
       opening_stock: 0,
       sale_price: null,
+      product_images: null,
       tax_rate: null,
       discount: null,
       company_id: null,
@@ -109,7 +114,7 @@ export const productsModuleSchema = {
           {
             name: 'product_type',
             label: 'Product type',
-            type: 'smartSelect',
+            type: 'smartSelectInput',
             required: true,
             id: 'product_type',
             gridSpan: 6,
@@ -134,11 +139,14 @@ export const productsModuleSchema = {
           {
             name: 'unit',
             label: 'Product units',
-            type: 'smartSelect',
+            type: 'smartSelectInput',
             required: true,
             id: 'product_unit',
             gridSpan: 6,
+            readOnlyWhen: values =>
+              values.track_stock === 'yes' && values.product_id,
             config: {
+              allowAddNew: true,
               apiUrl: '/system/searchSlugList',
               tableName: 'categories',
               selectFields: 'category_id,categoryName',
@@ -222,7 +230,7 @@ export const productsModuleSchema = {
               { value: 'yes', label: 'Yes' },
               { value: 'no', label: 'No' }
             ],
-            gridSpan: 6
+            gridSpan: 4
           },
           {
             name: 'opening_stock',
@@ -230,8 +238,19 @@ export const productsModuleSchema = {
             type: 'number',
             min: 0,
             placeholder: 'Enter Opening Stock',
-            gridSpan: 6,
-            visibleWhen: values => values.track_stock === 'yes'
+            gridSpan: 3,
+            visibleWhen: values =>
+              values.track_stock === 'yes' && !values.product_id
+          },
+          {
+            name: 'status',
+            label: 'Status',
+            gridSpan: 5,
+            type: 'radio',
+            options: [
+              { value: 'active', label: 'Active' },
+              { value: 'inactive', label: 'In Active' }
+            ]
           }
         ]
       },
@@ -239,13 +258,15 @@ export const productsModuleSchema = {
         columns: 1,
         fields: [
           {
-            name: 'status',
-            label: 'Status',
-            type: 'radio',
-            options: [
-              { value: 'active', label: 'Active' },
-              { value: 'inactive', label: 'In Active' }
-            ]
+            name: 'product_images',
+            label: 'Product Image',
+            type: 'file',
+            showPreview: true,
+            accept: 'image/png,image/jpeg,image/webp',
+            multiple: false,
+            maxFiles: 1,
+            maxSizeMB: 2,
+            gridSpan: 12
           }
         ]
       }

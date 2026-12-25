@@ -13,6 +13,7 @@ import Clock from '@components/ui/Clock'
 import { ALLOW_NOTIFICATIONS } from '@/api/config'
 import { formatUserRole, getInitials } from '@/utils/common'
 import SmartSelectInput from '@/components/form-inputs/smartSelectInput'
+import CartButton from '@/modules/cart/components/CartButton'
 
 const getClinicName = (user = {}) => user?.clinic_name || ''
 
@@ -163,6 +164,7 @@ function TopBar ({ onLogout, onMenuToggle, isMenuOpen = false }) {
             </span>
           )}
 
+          <CartButton />
           {ALLOW_NOTIFICATIONS && <NotificationBell />}
 
           <div className='topbar-profile-menu' ref={profileMenuRef}>

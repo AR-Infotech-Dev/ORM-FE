@@ -1,3 +1,4 @@
+import { useModuleMenu } from "@shared/useModuleMenu";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ordersModuleSchema } from "./data/module.schema";
@@ -17,6 +18,11 @@ import DispatchForm from "./components/DispatchForm";
 import OrderTableRow from "./components/OrderTableRow";
 
 function DispatchModulePage({ menu_id, approvalOnly = false }) {
+  const { title, description } = useModuleMenu(
+    approvalOnly
+      ? { title: "Accounts Approval", description: "Review and approve pending dispatches." }
+      : ordersModuleSchema
+  );
   const location = useLocation();
   const resolvedMenuID = menu_id || ordersModuleSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
@@ -48,8 +54,8 @@ function DispatchModulePage({ menu_id, approvalOnly = false }) {
   return (
     <>
       <ModulePageLayout
-        title={approvalOnly ? "Accounts Approval" : ordersModuleSchema.title}
-        description={approvalOnly ? "Review and approve pending dispatches." : ordersModuleSchema.description}
+        title={title}
+        description={description}
         controls={
           <ModuleControls
             canCreate={!approvalOnly && permissions.canCreate}

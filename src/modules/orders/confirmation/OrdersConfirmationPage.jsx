@@ -1,123 +1,161 @@
-﻿import { useEffect, useMemo, useState } from "react";
-import { useLocation } from "react-router-dom";
-import { toast } from "react-toastify";
+import { useModuleMenu } from '@shared/useModuleMenu'
+﻿import { useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { toast } from 'react-toastify'
 
-import { ordersModuleSchema } from "./data/module.schema";
-import { useOrderConfirmationTableConfig } from "./hooks/useConfirmationTableConfig";
-import { useOrderConfirmationModule } from "./hooks/useConfirmationModule";
-import { getNextSortConfig } from "@utils/sorting";
-import { useModuleFilters, useAppSelector } from "@store/hooks";
-import { selectOrderConfirmationRows } from "./data/confirmation.slice";
-import { confirmOrder } from "./data/confirmation.service";
+import { ordersModuleSchema } from './data/module.schema'
+import { useOrderConfirmationTableConfig } from './hooks/useConfirmationTableConfig'
+import { useOrderConfirmationModule } from './hooks/useConfirmationModule'
+import { getNextSortConfig } from '@utils/sorting'
+import { useModuleFilters, useAppSelector } from '@store/hooks'
+import { selectOrderConfirmationRows } from './data/confirmation.slice'
+import { confirmOrder } from './data/confirmation.service'
 
-import ModuleControls from "@shared/ModuleControls";
-import ModulePageLayout from "@shared/ModulePageLayout";
-import ModulePagination from "@shared/ModulePagination";
-import DynamicFilter from "@components/dynamic-filter";
-import ResizableTable from "@components/table/ResizableTable";
-import useMenuPermissions from "@auth/utils/useMenuPermissions";
-import OrderForm from "./components/OrderForm";
-import OrderTableRow from "./components/OrderTableRow";
-import { CheckCircle2, Clock3, PauseCircle, RotateCcw } from "lucide-react";
-import { KpiCard } from "./components/ConfirmationUI";
-import { formatCurrency } from "./utils/orders.utils";
+import ModuleControls from '@shared/ModuleControls'
+import ModulePageLayout from '@shared/ModulePageLayout'
+import ModulePagination from '@shared/ModulePagination'
+import DynamicFilter from '@components/dynamic-filter'
+import ResizableTable from '@components/table/ResizableTable'
+import useMenuPermissions from '@auth/utils/useMenuPermissions'
+import OrderForm from './components/OrderForm'
+import OrderTableRow from './components/OrderTableRow'
+import { CheckCircle2, Clock3, PauseCircle, RotateCcw } from 'lucide-react'
+import { KpiCard } from './components/ConfirmationUI'
+import { formatCurrency } from '@modules/orders/shared/utils/currency.utils'
 
-function OrdersConfirmationPage({ menu_id }) {
-  const location = useLocation();
-  const resolvedMenuID = menu_id || ordersModuleSchema.menu_id || null;
-  const permissions = useMenuPermissions(resolvedMenuID);
-  const [selectedOrder, setSelectedOrder] = useState(null);
-  const [isFlyoutOpen, setIsFlyoutOpen] = useState(false);
-  const [quickActionLoadingId, setQuickActionLoadingId] = useState(null);
-  const orderList = useAppSelector(selectOrderConfirmationRows);
-  const { filterState, setSearchText, applyFilterPayload, setSort, clearFilters } = useModuleFilters("order-confirmation", orderList);
-  const { pagination, page, loading, selectedRowIds, getOrderList, handlePageChange, handleToggleRow, handleToggleAllRows } = useOrderConfirmationModule({ filterState });
-  const { sortConfig, resolvedColumns, defaultVisibleColumnKeys, resolvedFilterFields } = useOrderConfirmationTableConfig({ resolvedMenuID, filterState });
+function OrdersConfirmationPage ({ menu_id }) {
+  const { title, description } = useModuleMenu(ordersModuleSchema)
+  const location = useLocation()
+  const resolvedMenuID = menu_id || ordersModuleSchema.menu_id || null
+  const permissions = useMenuPermissions(resolvedMenuID)
+  const [selectedOrder, setSelectedOrder] = useState(null)
+  const [isFlyoutOpen, setIsFlyoutOpen] = useState(false)
+  const [quickActionLoadingId, setQuickActionLoadingId] = useState(null)
+  const orderList = useAppSelector(selectOrderConfirmationRows)
+  const {
+    filterState,
+    setSearchText,
+    applyFilterPayload,
+    setSort,
+    clearFilters
+  } = useModuleFilters('order-confirmation', orderList)
+  const {
+    pagination,
+    page,
+    loading,
+    selectedRowIds,
+    getOrderList,
+    handlePageChange,
+    handleToggleRow,
+    handleToggleAllRows
+  } = useOrderConfirmationModule({ filterState })
+  const {
+    sortConfig,
+    resolvedColumns,
+    defaultVisibleColumnKeys,
+    resolvedFilterFields
+  } = useOrderConfirmationTableConfig({ resolvedMenuID, filterState })
 
-  const handleSortChange = (columnKey) => {
-    const nextSort = getNextSortConfig(sortConfig, columnKey);
-    if (page !== 1) handlePageChange(1);
-    setSort({ order_by: nextSort.key, order: nextSort.direction.toUpperCase() });
-  };
+  const handleSortChange = columnKey => {
+    const nextSort = getNextSortConfig(sortConfig, columnKey)
+    if (page !== 1) handlePageChange(1)
+    setSort({ order_by: nextSort.key, order: nextSort.direction.toUpperCase() })
+  }
 
-  const openReview = (order) => {
-    setSelectedOrder(order);
-    setIsFlyoutOpen(true);
-  };
+  const openReview = order => {
+    setSelectedOrder(order)
+    setIsFlyoutOpen(true)
+  }
 
   const handleQuickAction = async (order, action) => {
     if (!order?.order_id) {
-      toast.error("Order id not found");
-      return;
+      toast.error('Order id not found')
+      return
     }
 
-    if (action === "confirm") {
-      const allowed = window.confirm(`Approve order ${order.order_no || ""}?`);
-      if (!allowed) return;
+    if (action === 'confirm') {
+      const allowed = window.confirm(`Approve order ${order.order_no || ''}?`)
+      if (!allowed) return
 
       try {
-        setQuickActionLoadingId(order.order_id);
-        const res = await confirmOrder({ orderId: order.order_id, remarks: "" });
+        setQuickActionLoadingId(order.order_id)
+        const res = await confirmOrder({ orderId: order.order_id, remarks: '' })
         if (!res?.success) {
-          toast.error(res?.message || "Unable to confirm order");
-          return;
+          if (res?.status === 400) openReview(order)
+          toast.error(res?.message || 'Unable to confirm order')
+          return
         }
-        toast.success(res?.message || "Order approved successfully");
-        await getOrderList();
+        if (res.tally_pending) toast.warning(res.message)
+        else toast.success(res?.message || 'Order approved successfully')
+        await getOrderList()
       } catch (error) {
-        toast.error(error.message || "Unable to confirm order");
+        toast.error(error.message || 'Unable to confirm order')
       } finally {
-        setQuickActionLoadingId(null);
+        setQuickActionLoadingId(null)
       }
-      return;
+      return
     }
 
-    openReview(order);
-  };
+    openReview(order)
+  }
 
   const totals = useMemo(() => {
     return orderList.reduce(
       (acc, row) => {
-        acc.waiting += ["waiting", "Waiting"].includes(row.order_status) ? 1 : 0;
-        acc.hold += ["hold", "Hold"].includes(row.order_status) ? 1 : 0;
-        acc.high += ["high", "High", "urgent"].includes(row.priority) ? 1 : 0;
-        acc.qty += Number(row.total_order_qty || 0);
-        acc.value += Number(row.total_value_in_inr || 0);
-        return acc;
+        acc.waiting += ['waiting', 'Waiting'].includes(row.order_status) ? 1 : 0
+        acc.hold += ['hold', 'Hold'].includes(row.order_status) ? 1 : 0
+        acc.high += ['high', 'High', 'urgent'].includes(row.priority) ? 1 : 0
+        acc.qty += Number(row.total_order_qty || 0)
+        acc.value += Number(row.total_value_in_inr || 0)
+        return acc
       },
       { waiting: 0, hold: 0, high: 0, qty: 0, value: 0 }
-    );
-  }, [orderList]);
+    )
+  }, [orderList])
 
   useEffect(() => {
-    getOrderList();
-  }, [page, filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+    getOrderList()
+  }, [
+    page,
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters)
+  ])
 
   useEffect(() => {
-    if (page !== 1) handlePageChange(1);
-  }, [filterState.searchText, filterState.order, filterState.order_by, JSON.stringify(filterState.filters)]);
+    if (page !== 1) handlePageChange(1)
+  }, [
+    filterState.searchText,
+    filterState.order,
+    filterState.order_by,
+    JSON.stringify(filterState.filters)
+  ])
 
   useEffect(() => {
-    const dashboardFilters = location.state?.dashboardFilters;
-    if (!Array.isArray(dashboardFilters) || !dashboardFilters.length) return;
-    applyFilterPayload({ filters: dashboardFilters, selectedFilterId: "", searchText: "" });
-    if (page !== 1) handlePageChange(1);
-  }, [location.key]);
-
+    const dashboardFilters = location.state?.dashboardFilters
+    if (!Array.isArray(dashboardFilters) || !dashboardFilters.length) return
+    applyFilterPayload({
+      filters: dashboardFilters,
+      selectedFilterId: '',
+      searchText: ''
+    })
+    if (page !== 1) handlePageChange(1)
+  }, [location.key])
 
   return (
     <>
       <ModulePageLayout
-        title={ordersModuleSchema.title}
-        description={ordersModuleSchema.description}
+        title={title}
+        description={description}
         controls={
           <ModuleControls
             canCreate={false}
             canDelete={false}
             loading={loading}
             onRefresh={getOrderList}
-            onCreate={() => { }}
-            onDeleteSelected={() => { }}
+            onCreate={() => {}}
+            onDeleteSelected={() => {}}
             showDelete={false}
             filter={
               <DynamicFilter
@@ -126,9 +164,9 @@ function OrdersConfirmationPage({ menu_id }) {
                 savedFilters={ordersModuleSchema.savedFilters}
                 onSearch={setSearchText}
                 onApplyFilters={applyFilterPayload}
-                onSaveFilter={() => { }}
-                onDeleteFilter={() => { }}
-                onSelectSavedFilter={() => { }}
+                onSaveFilter={() => {}}
+                onDeleteFilter={() => {}}
+                onSelectSavedFilter={() => {}}
                 onClearFilters={clearFilters}
               />
             }
@@ -140,7 +178,7 @@ function OrdersConfirmationPage({ menu_id }) {
             menuId={resolvedMenuID}
             columns={resolvedColumns}
             rows={orderList}
-            storageKey="order-confirmation-column-widths"
+            storageKey='order-confirmation-column-widths'
             defaultVisibleColumnKeys={defaultVisibleColumnKeys}
             sortConfig={sortConfig}
             onSortChange={handleSortChange}
@@ -163,14 +201,48 @@ function OrdersConfirmationPage({ menu_id }) {
             )}
           />
         }
-        footer={<ModulePagination pagination={pagination} onPageChange={handlePageChange} />}
+        footer={
+          <ModulePagination
+            pagination={pagination}
+            onPageChange={handlePageChange}
+          />
+        }
       >
-        <div className="my-1.5 mt-2 grid w-full gap-2 md:grid-cols-2 xl:grid-cols-5">
-          <KpiCard icon={Clock3} label="Waiting Orders" value={totals.waiting} hint="confirmation pending" />
-          <KpiCard icon={PauseCircle} label="Hold Orders" value={totals.hold} hint="needs reason" tone="amber" />
-          <KpiCard icon={RotateCcw} label="High Priority" value={totals.high} hint="quick review" tone="red" />
-          <KpiCard icon={CheckCircle2} label="Total Qty" value={totals.qty.toLocaleString("en-IN")} hint="visible queue" tone="green" />
-          <KpiCard icon={CheckCircle2} label="Pending Value" value={formatCurrency(totals.value)} hint="visible queue" tone="blue" />
+        <div className='my-1.5 mt-2 grid w-full gap-2 md:grid-cols-2 xl:grid-cols-5'>
+          <KpiCard
+            icon={Clock3}
+            label='Waiting Orders'
+            value={totals.waiting}
+            hint='confirmation pending'
+          />
+          <KpiCard
+            icon={PauseCircle}
+            label='Hold Orders'
+            value={totals.hold}
+            hint='needs reason'
+            tone='amber'
+          />
+          <KpiCard
+            icon={RotateCcw}
+            label='High Priority'
+            value={totals.high}
+            hint='quick review'
+            tone='red'
+          />
+          <KpiCard
+            icon={CheckCircle2}
+            label='Total Qty'
+            value={totals.qty.toLocaleString('en-IN')}
+            hint='visible queue'
+            tone='green'
+          />
+          <KpiCard
+            icon={CheckCircle2}
+            label='Pending Value'
+            value={formatCurrency(totals.value)}
+            hint='visible queue'
+            tone='blue'
+          />
         </div>
       </ModulePageLayout>
 
@@ -182,7 +254,7 @@ function OrdersConfirmationPage({ menu_id }) {
         menu_id={resolvedMenuID}
       />
     </>
-  );
+  )
 }
 
-export default OrdersConfirmationPage;
+export default OrdersConfirmationPage

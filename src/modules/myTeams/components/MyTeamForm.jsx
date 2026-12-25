@@ -1,3 +1,4 @@
+import { useModuleMenu } from '@shared/useModuleMenu';
 import { X } from "lucide-react";
 import DynamicModuleForm from "@components/ui/DynamicModuleForm";
 import ActionButton from "@components/ui/ActionButton";
@@ -7,6 +8,7 @@ import { useMyTeamForm } from "../hooks/useMyTeamForm";
 import { myTeamsModuleSchema } from "../data/module.schema";
 
 function MyTeamForm({ isOpen, onClose, selectedUser, onAfterSave, menu_id }) {
+  const { formLabel } = useModuleMenu();
   if (!isOpen) {
     return null;
   }
@@ -26,7 +28,7 @@ function MyTeamForm({ isOpen, onClose, selectedUser, onAfterSave, menu_id }) {
     <FlyoutPanel
       isOpen={isOpen}
       onClose={handleClose}
-      title={selectedUser ? "Edit Team Member" : "Create Team Member"}
+      title={(selectedUser ? 'Edit ' : 'Create ') + (formLabel || 'Team Member')}
       panelClassName="!w-[640px] max-w-full"
       closeButton={
         <button className="flyout-close" onClick={handleClose} aria-label="Close panel">

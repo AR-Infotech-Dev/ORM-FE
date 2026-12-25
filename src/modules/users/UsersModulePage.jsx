@@ -1,3 +1,4 @@
+import { useModuleMenu } from "@shared/useModuleMenu";
 import { useEffect, useState } from "react";
 import { usersModuleSchema } from "./data/module.schema";
 import { useUsersTableConfig } from "./hooks/useUsersTableConfig";
@@ -16,6 +17,7 @@ import UserForm from "./components/UserForm";
 import UserTableRow from "./components/UserTableRow";
 
 function UsersModulePage({ menu_id }) {
+  const { title, description } = useModuleMenu(usersModuleSchema);
 
   const resolvedMenuID = menu_id || usersModuleSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
@@ -52,8 +54,8 @@ function UsersModulePage({ menu_id }) {
   return (
     <>
       <ModulePageLayout
-        title={usersModuleSchema.title}
-        description={usersModuleSchema.description}
+        title={title}
+        description={description}
         controls={
           <ModuleControls
             canCreate={permissions.canAdd}

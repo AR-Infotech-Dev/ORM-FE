@@ -4,6 +4,7 @@ import { DealersModuleSchema } from '../data/module.schema'
 import {
   getDealerDetails,
   saveDealer,
+  syncDealerToTally,
   authorizeDealer
 } from '../data/dealer.service'
 import {
@@ -28,22 +29,22 @@ export function useDealerForm ({
   const mode = selectedDealer ? 'edit' : 'create'
   const dealerId = getDealerIdentifier(selectedDealer)
 
-  useEffect(() => {
-    const fetchDealerDetails = async () => {
-      if (!isOpen || !dealerId) return
+  const fetchDealerDetails = async () => {
+    if (!isOpen || !dealerId) return
 
-      try {
-        setFetchingDealer(true)
-        const res = await getDealerDetails(dealerId)
-        setFormData(normalizeDealerData(res?.data || selectedDealer))
-      } catch (error) {
-        toast.error('Unable to fetch Dealer details')
-        setFormData(normalizeDealerData(selectedDealer))
-      } finally {
-        setFetchingDealer(false)
-      }
+    try {
+      setFetchingDealer(true)
+      const res = await getDealerDetails(dealerId)
+      setFormData(normalizeDealerData(res?.data || selectedDealer))
+    } catch (error) {
+      toast.error('Unable to fetch Dealer details')
+      setFormData(normalizeDealerData(selectedDealer))
+    } finally {
+      setFetchingDealer(false)
     }
+  }
 
+  useEffect(() => {
     if (selectedDealer && isOpen) {
       fetchDealerDetails()
       return
@@ -70,8 +71,6 @@ export function useDealerForm ({
   const handleSave = async () => {
     let payload = normalizeDealerSavePayload(formData)
     const result = DealersModuleSchema.validationSchema.safeParse(payload)
-    console.log('Validation Result:', result)
-
     if (!result.success) {
       const nextErrors = {}
       result.error.issues.forEach(issue => {
@@ -108,11 +107,27 @@ export function useDealerForm ({
       setLoading(false)
     }
   }
+  const handleTallySync = async () => {
+    try {
+      setLoading(true)
+      const res = await syncDealerToTally(dealerId)
+      if (res.success) {
+        toast.success(res?.message || `Dealer successfully synced to tally.`)
+        fetchDealerDetails()
+        onAfterSave?.()
+        return
+      }
+      toast.error(res?.msg || res?.message || 'Something went wrong')
+    } catch (error) {
+      toast.error(error.message || 'Server error')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const handleAuthorizeDealer = async (approvalStatus = null) => {
     let payload = normalizeDealerSavePayload(formData)
     const result = DealersModuleSchema.validationSchema.safeParse(payload)
-    console.log('Validation Result:', result)
     if (!result.success) {
       const nextErrors = {}
       result.error.issues.forEach(issue => {
@@ -121,8 +136,6 @@ export function useDealerForm ({
       setErrors(nextErrors)
       return
     }
-
-    console.log('approvalStatus', approvalStatus)
     try {
       if (approvalStatus) {
         payload = { ...payload, approval_status: approvalStatus }
@@ -164,6 +177,7 @@ export function useDealerForm ({
     handleClose,
     handleChange,
     handleSave,
+    handleTallySync,
     handleAuthorizeDealer
   }
 }

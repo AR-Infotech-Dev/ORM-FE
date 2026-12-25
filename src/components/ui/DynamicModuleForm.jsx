@@ -44,6 +44,7 @@ function DynamicModuleForm ({
   mode = ''
 }) {
   const { loggedInUser } = useAuth()
+  console.log('loggedInUser : dsd :', loggedInUser)
   const getConditionalFlag = (field, key) => {
     const flag = field[key]
     return typeof flag === 'function' ? Boolean(flag(values)) : Boolean(flag)
@@ -195,12 +196,12 @@ function DynamicModuleForm ({
             >
               {section.title && (
                 <div
-                  className={`flex text-md font-semibold items-center mb-1 ${
+                  className={`bg-slate-100 py-1 flex text-md font-semibold items-center mb-2 ${
                     sectionIndex !== 0 ? 'mt-4' : ''
                   }`}
                 >
-                  {Icon && <Icon className='ml-1 mr-2' size={15} />}
-                  <h4 className=''>{section.title || ''}</h4>
+                  {Icon && <Icon className='ml-1.5 mr-1.5' size={13} />}
+                  <h4 className='font-medium text-[13px]'>{section.title || ''}</h4>
                 </div>
               )}
               <div

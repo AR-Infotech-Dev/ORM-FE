@@ -14,10 +14,14 @@ export const getConfirmationOrderDetails = async (orderId) => {
   return makeRequest(`${BASE_URL}/${orderId}`, { method: "GET" });
 };
 
+export const retryTallyOrder = orderId =>
+  makeRequest(`${BASE_URL}/${orderId}/tally-invoice`, { method: "POST", body: {}, timeout: 90000 });
+
 export const confirmOrder = async ({ orderId, remarks = "" }) => {
   return makeRequest(`${BASE_URL}/${orderId}/confirm`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
+    timeout: 90000,
     body: { remarks },
   });
 };

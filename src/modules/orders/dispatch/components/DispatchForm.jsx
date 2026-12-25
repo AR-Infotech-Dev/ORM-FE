@@ -1,3 +1,4 @@
+import { useModuleMenu } from '@shared/useModuleMenu';
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import { CalendarDays, Check, PackageCheck, Save, ShoppingBag, Truck, X } from "lucide-react";
@@ -79,6 +80,7 @@ const OrderContext = ({ order, totals }) => {
 };
 
 function DispatchForm({ isOpen, onClose, sourceOrder, selectedDispatch, onAfterSave, canApprove = false }) {
+  const { formLabel } = useModuleMenu();
   const isCreateMode = !selectedDispatch?.dispatch_id;
   const [formData, setFormData] = useState(createInitialHeader);
   const [order, setOrder] = useState(null);
@@ -213,7 +215,7 @@ function DispatchForm({ isOpen, onClose, sourceOrder, selectedDispatch, onAfterS
     <FlyoutPanel
       isOpen={isOpen}
       onClose={onClose}
-      title={isCreateMode ? "Create Dispatch" : "Dispatch Details"}
+      title={isCreateMode ? "Create " + (formLabel || "Dispatch") : (formLabel || "Dispatch") + " Details"}
       subtitle={order?.order_no ? `${order.order_no} • ${order.dealer_name || "Dealer"}` : "Choose an approved order to dispatch"}
       panelClassName="!w-[780px] max-w-full"
       closeButton={<button className="flyout-close" onClick={onClose} aria-label="Close panel"><X size={18} /></button>}

@@ -1,11 +1,14 @@
-function OrderTableRow({ row, index, columns, table }) {
-  const rowKey = table.getRowIdentifier(row) ?? row?.name ?? index;
+function OrderTableRow ({ row, index, columns, table }) {
+  const rowKey = table.getRowIdentifier(row) ?? row?.name ?? index
+
   return (
-    <tr key={rowKey} className={`group`}>
-      {columns.map((column) => (
+    <tr key={rowKey} className='group'>
+      {columns.map(column => (
         <td
           key={column.key}
-          className={`${column.className || ""} ${column.isActionsColumn ? "table-actions-cell" : ""}`.trim()}
+          className={`${column.className || ''} ${
+            column.isActionsColumn ? 'table-actions-cell' : ''
+          }`.trim()}
           style={table.getCellStyle(column)}
           onClick={table.getRowClick(column, row)}
         >
@@ -14,9 +17,8 @@ function OrderTableRow({ row, index, columns, table }) {
             : table.renderCell(column, row, index)}
         </td>
       ))}
-      <td></td>
     </tr>
-  );
+  )
 }
 
-export default OrderTableRow;
+export default OrderTableRow

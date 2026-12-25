@@ -1,3 +1,4 @@
+import { useModuleMenu } from '@shared/useModuleMenu';
 import { X } from "lucide-react";
 import FlyoutPanel from "@components/ui/FlyoutPanel";
 import ActionButton from "@components/ui/ActionButton";
@@ -7,6 +8,7 @@ import { userroleModuleSchema } from "../data/module.schema";
 import { useUserRoleForm } from "../hooks/useUserRoleForm";
 
 function UserRoleForm({ isOpen, onClose, selectedUserRole, onAfterSave, menu_id }) {
+  const { formLabel } = useModuleMenu();
   const {
     loading,
     fetchingUserRole,
@@ -25,7 +27,7 @@ function UserRoleForm({ isOpen, onClose, selectedUserRole, onAfterSave, menu_id 
     <FlyoutPanel
       isOpen={isOpen}
       onClose={handleClose}
-      title={selectedUserRole ? "Edit UserRole" : "Create UserRole"}
+      title={(selectedUserRole ? 'Edit ' : 'Create ') + (formLabel || 'User Role')}
       closeButton={
         <button className="flyout-close" onClick={handleClose} aria-label="Close panel">
           <X size={18} />

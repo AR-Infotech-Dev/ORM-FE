@@ -40,10 +40,11 @@ export function getRowIdentifier (row) {
     row?.userId ??
     row?.customer_id ??
     row?.menu_id ??
+    row?.product_id ??
     row?.category_id ??
     row?.roleID ??
-    row?.dealer_id ??
     row?.order_id ??
+    row?.dealer_id ??
     row?.company_id
   )
 }

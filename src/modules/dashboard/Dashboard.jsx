@@ -1,3 +1,4 @@
+import { useModuleMenu } from "@shared/useModuleMenu";
 import { useAuth } from "@auth/components/AuthProvider";
 import { useDashboardData } from "./hooks/useDashboardData";
 import SalesmanStats from "./components/Salesmanstats";
@@ -11,12 +12,19 @@ import MoreVisitsBanner from "./components/MoreVisitsBanner";
 import SpinnerIllustration from "@/components/ui/SpinnerIllustration";
 
 export function Dashboard() {
+  const { title, description } = useModuleMenu();
   const { authSession } = useAuth();
   const roleSlug = authSession?.user?.role_slug || "user";
   const { loadingDashboard } = useDashboardData({ roleSlug });
 
   return (
     <main className="dashboard-page flex h-[calc(100vh-64px)] w-full flex-col overflow-auto scrollbar-none gap-1.5!">
+      {title && (
+        <header className="module-page-heading shrink-0 px-2">
+          <h2 className="module-page-title">{title}</h2>
+          {description && <p className="module-page-description">{description}</p>}
+        </header>
+      )}
       {loadingDashboard
         ? <div className="flex justify-center items-center h-full">
           <SpinnerIllustration />

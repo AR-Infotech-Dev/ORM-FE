@@ -1,3 +1,4 @@
+import { useModuleMenu } from '@shared/useModuleMenu';
 import { useRef } from "react";
 import { ImagePlus, Upload, X } from "lucide-react";
 
@@ -10,6 +11,7 @@ import { useCompanyMasterForm } from "../hooks/useCompanyMasterForm";
 import { getLogoUrl } from "../utils/companyMaster.utils";
 
 function CompanyMasterForm({ isOpen, onClose, selectedCompany, onAfterSave, menu_id }) {
+  const { formLabel } = useModuleMenu();
   const logoInputRef = useRef(null);
   const {
     loading,
@@ -19,36 +21,27 @@ function CompanyMasterForm({ isOpen, onClose, selectedCompany, onAfterSave, menu
     formData,
     errors,
     connectionEmailBadge,
-    connectionDBBadge,
     handleClose,
     handleChange,
     handleLogoUpload,
     handleRemoveLogo,
     handleSave,
     handleTestEmailConnection,
-    handleTestDBConnection
-
   } = useCompanyMasterForm({ isOpen, onClose, selectedCompany, onAfterSave });
 
   const EmailConnectionIcon = connectionEmailBadge.icon;
-  const DBConnectionBadge = connectionDBBadge.icon;
-
 
   return (
     <FlyoutPanel
       isOpen={isOpen}
       loading={fetchingCompany}
       onClose={handleClose}
-      title={selectedCompany ? "Edit Company" : "Create Company"}
+      title={(selectedCompany ? 'Edit ' : 'Create ') + (formLabel || 'Company')}
       panelClassName="!w-[640px] max-w-full"
       subtitle={
         <>
           <div className="flex gap-2">
             <span className={`flex gap-1 items-center rounded-sm  border px-1 py-1 font-semibold ${connectionEmailBadge.className} text-[10px]`} title={connectionEmailBadge.title}><EmailConnectionIcon size={14} className={connectionEmailBadge.spin ? "animate-spin" : ""} /></span>
-            {
-              formData.own_db_enabled === 'yes' &&
-              <span className={`flex gap-1 items-center rounded-sm justify-center  border px-1 py-1 font-semibold ${connectionDBBadge.className} text-[10px]`} title={connectionDBBadge.title}><DBConnectionBadge size={14} className={connectionDBBadge.spin ? "animate-spin" : ""} /></span>
-            }
           </div>
         </>
       }
@@ -62,12 +55,6 @@ function CompanyMasterForm({ isOpen, onClose, selectedCompany, onAfterSave, menu
           <ActionButton disabled={loading || fetchingCompany || testingConnection} variant="flyoutSecondary text-[8px]" onClick={handleTestEmailConnection}>
             {testingConnection ? <Spinner /> : null} Test Connection
           </ActionButton>
-          {
-            formData.own_db_enabled === 'yes' &&
-            <ActionButton disabled={loading || fetchingCompany || testingConnection} variant="flyoutSecondary" onClick={handleTestDBConnection}>
-              {testingConnection ? <Spinner /> : null} Test DB Connection
-            </ActionButton>
-          }
           <ActionButton disabled={loading || fetchingCompany} variant="flyoutSecondary" onClick={handleClose}>
             Cancel
           </ActionButton>

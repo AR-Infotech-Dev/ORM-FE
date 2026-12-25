@@ -1,3 +1,4 @@
+import { useModuleMenu } from '@shared/useModuleMenu'
 import { useEffect, useState } from 'react'
 
 import { useAppSelector, useModuleFilters } from '../../store/hooks'
@@ -19,6 +20,7 @@ import { useUserRoleModule } from './hooks/useUserRoleModule'
 import { useUserRoleTableConfig } from './hooks/useUserRoleTableConfig'
 
 function UserRoleModulePage ({ menu_id }) {
+  const { title, description } = useModuleMenu(userroleModuleSchema)
   const resolvedMenuID = menu_id || userroleModuleSchema.menu_id || null
   const permissions = useMenuPermissions(resolvedMenuID)
   const [isFlyoutOpen, setIsFlyoutOpen] = useState(false)
@@ -76,8 +78,8 @@ function UserRoleModulePage ({ menu_id }) {
   return (
     <>
       <ModulePageLayout
-        title={userroleModuleSchema.title}
-        description={userroleModuleSchema.description}
+        title={title}
+        description={description}
         controls={
           <ModuleControls
             canCreate={permissions.canAdd}

@@ -1,3 +1,4 @@
+import { useModuleMenu } from './useModuleMenu'
 import {
   CirclePlus,
   Trash2,
@@ -7,36 +8,37 @@ import {
   Settings2,
   Upload,
   RefreshCcw
-} from "lucide-react";
-import ActionButton from "../../components/ui/ActionButton";
-import Spinner from "../../components/ui/Spinner";
-import { confirmDelete } from "@utils/confirmDelete";
-function ModuleControls({
+} from 'lucide-react'
+import ActionButton from '../../components/ui/ActionButton'
+import Spinner from '../../components/ui/Spinner'
+import { confirmDelete } from '@utils/confirmDelete'
+function ModuleControls ({
   loading,
   onCreate,
   onRefresh,
   onDeleteSelected,
   showDelete,
   deleteDisabled,
-  deleteLabel = "Delete Selected",
+  deleteLabel = 'Delete Selected',
   deleting,
-  selectedLabel = "4 Selected",
-  resultsLabel = "120 Results",
-  createLabel = "Add New",
+  selectedLabel = '4 Selected',
+  resultsLabel = '120 Results',
+  createLabel = 'Add New',
   filter,
   children,
   showTraditional = true,
   canCreate = true,
   canDelete = true
 }) {
+  const { formLabel } = useModuleMenu()
   return (
-    <div className="module-controls">
+    <div className='module-controls'>
       {showTraditional && (
-        <div className="module-header-actions">
+        <div className='module-header-actions'>
           {canCreate && (
-            <ActionButton variant="primary" onClick={onCreate}>
+            <ActionButton variant='primary' onClick={onCreate}>
               <CirclePlus size={16} />
-              {createLabel}
+              {formLabel ? 'Add ' + formLabel : createLabel}
             </ActionButton>
           )}
           <ActionButton onClick={onRefresh}>
@@ -45,8 +47,8 @@ function ModuleControls({
         </div>
       )}
 
-      <div className="module-toolbar-row">
-        <div className="module-toolbar-left">
+      <div className='module-toolbar-row'>
+        <div className='module-toolbar-left'>
           {filter}
           {/* <ActionButton variant="ghostPrimary">
             <CirclePlus size={16} />
@@ -65,28 +67,35 @@ function ModuleControls({
           {/* <span className="results-text">{resultsLabel}</span> */}
         </div>
 
-        <div className="module-toolbar-right">
-          {showTraditional &&
+        <div className='module-toolbar-right relative!'>
+          {showTraditional && (
             <>
               {/* Delete button is shown only when delete permission exists and rows are selected. */}
-              {canDelete && showDelete &&
+              {canDelete && showDelete && (
                 <ActionButton
                   onClick={async () => {
-                    if (await confirmDelete({ title: "Delete selected records?" })) onDeleteSelected?.();
+                    if (
+                      await confirmDelete({ title: 'Delete selected records?' })
+                    )
+                      onDeleteSelected?.()
                   }}
                   disabled={deleteDisabled}
                 >
-                  {deleting ? <Spinner /> : <Trash2 size={15} color="var(--primary)" />}
+                  {deleting ? (
+                    <Spinner />
+                  ) : (
+                    <Trash2 size={15} color='var(--primary)' />
+                  )}
                   {/* {deleteLabel} */}
                 </ActionButton>
-              }
+              )}
             </>
-          }
+          )}
           {children}
         </div>
       </div>
     </div>
-  );
+  )
 }
 
-export default ModuleControls;
+export default ModuleControls

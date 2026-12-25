@@ -1,3 +1,4 @@
+import { useModuleMenu } from "@shared/useModuleMenu";
 import { useAuth } from "@auth/components/AuthProvider";
 import ModulePageLayout from "../shared/ModulePageLayout";
 import IdentitySelector from "./components/IdentitySelector";
@@ -5,6 +6,10 @@ import PermissionsMatrix from "./components/PermissionsMatrix";
 import { useAccessControlModule } from "./hooks/useAccessControlModule";
 
 function AccessControlModulePage() {
+  const { title, description } = useModuleMenu({
+    title: "Access Control Management",
+    description: "Manage role permissions once. Changes apply to users with that role across all companies."
+  });
   const { authSession } = useAuth();
   const currentUser = authSession?.user || {};
 
@@ -27,8 +32,8 @@ function AccessControlModulePage() {
   return (
     <>
       <ModulePageLayout
-        title="Access Control Management"
-        description="Manage role permissions once. Changes apply to users with that role across all companies."
+        title={title}
+        description={description}
         controls={
           <div className="absolute right-6 top-7 flex gap-2">
             <button

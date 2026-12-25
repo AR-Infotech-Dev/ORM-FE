@@ -1,31 +1,44 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
-import { FixedSizeList as List } from 'react-window';
-import { makeRequest } from "@api/httpClient";
-import { API_BASE_URL } from '@api/config';
-import { Check } from 'lucide-react';
-import DefaultLabel from './DefaultLabel';
-import ValidationError from './ValidationError';
-const cacheStore = new Map();
-function StatusIndicator({ status }) {
+import React, { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
+import { FixedSizeList as List } from 'react-window'
+import { makeRequest } from '@api/httpClient'
+import { API_BASE_URL } from '@api/config'
+import { Check } from 'lucide-react'
+import TreeOptions from './TreeOptions'
+import DefaultLabel from './DefaultLabel'
+import ValidationError from './ValidationError'
+const cacheStore = new Map()
+function StatusIndicator ({ status }) {
   return (
-    <div className={`inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border ${status === "active" ? "border-green-400" : "border-red-400"}`} >
+    <div
+      className={`inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border ${
+        status === 'active' ? 'border-green-400' : 'border-red-400'
+      }`}
+    >
       <div
-        className="w-2 h-2 rounded-full"
+        className='w-2 h-2 rounded-full'
         style={{
-          backgroundColor: status === "active" ? "#22c55e" : "#ef4444",
+          backgroundColor: status === 'active' ? '#22c55e' : '#ef4444',
           boxShadow:
-            status === "active"
-              ? "0 0 6px #22c55e, 0 0 12px #22c55e"
-              : "0 0 6px #ef4444, 0 0 12px #ef4444",
+            status === 'active'
+              ? '0 0 6px #22c55e, 0 0 12px #22c55e'
+              : '0 0 6px #ef4444, 0 0 12px #ef4444'
         }}
       />
     </div>
-  );
+  )
 }
-const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, config = {}, error, addNewFunction }) => {
-
-  const isLocked = Boolean(field.disabled || field.readOnly);
+const SmartSelectInput = ({
+  id,
+  field = {},
+  value,
+  onSelect,
+  onObjectSelect,
+  config = {},
+  error,
+  addNewFunction
+}) => {
+  const isLocked = Boolean(field.disabled || field.readOnly)
   const {
     type = 'category',
     source = '',
@@ -36,19 +49,22 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
     allowAddNew = false,
     showRecent = false,
     preload = false,
-    cache = true,
+    cache: useCache = true,
     cacheCreatedOption = true,
     selectedOption = null,
+    localOptions,
     multi = false,
+    isTree = false,
+    parentKey = 'parent_id',
     getValue,
     getLabel,
-    valueKey = "",
-    labelKey = "",
-    slug = "",
-    apiUrl = "",
-    countKey = "",
-    countLabel = "",
-    customURL = "",
+    valueKey = '',
+    labelKey = '',
+    slug = '',
+    apiUrl = '',
+    countKey = '',
+    countLabel = '',
+    customURL = '',
     dropdownPortal = false,
     statusCheck = false,
     isCompanyWise = false,
@@ -57,82 +73,96 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
     rowHeight = 44,
     remoteSearch = true,
     searchDebounceMs = 300,
-    minSearchChars = 1,
-  } = config;
+    minSearchChars = 1
+  } = config
   // const { openCategoryCreate } = useCategoryCreateStore();
-  const key = `${type}-${slug || source}-${apiUrl || customURL}`;
-  const [options, setOptions] = useState([]);
-  const [internalValue, setInternalValue] = useState(multi ? [] : null);
-  const [inputValue, setInputValue] = useState('');
-  const [showDropdown, setShowDropdown] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const inputRef = useRef(null);
-  const containerRef = useRef(null);
-  const dropdownRef = useRef(null);
-  const [dropdownPosition, setDropdownPosition] = useState(null);
-  const [hasMore, setHasMore] = useState(true);
-  const [page, setPage] = useState(0);
-  const listRef = useRef(null);
-  const transientOptionRef = useRef(null);
-  const requestIdRef = useRef(0);
-  const fetchingRef = useRef(false);
-  const initialOptionsLoadedRef = useRef(false);
-  const usesRemoteSearch = type !== 'category' && remoteSearch;
-  const effectiveSearchColumns = check || (type === 'customer'
-    ? 'name,mobile_no,email,contact_person,customer_products'
-    : 'name');
+  const cache = useCache && source !== 'dealers'
+  const key = `${type}-${slug || source}-${apiUrl || customURL}`
+  const [options, setOptions] = useState([])
+  const [internalValue, setInternalValue] = useState(multi ? [] : null)
+  const [inputValue, setInputValue] = useState('')
+  const [showDropdown, setShowDropdown] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const inputRef = useRef(null)
+  const containerRef = useRef(null)
+  const dropdownRef = useRef(null)
+  const [dropdownPosition, setDropdownPosition] = useState(null)
+  const [hasMore, setHasMore] = useState(true)
+  const [page, setPage] = useState(0)
+  const listRef = useRef(null)
+  const transientOptionRef = useRef(null)
+  const requestIdRef = useRef(0)
+  const fetchingRef = useRef(false)
+  const initialOptionsLoadedRef = useRef(false)
+  const usesRemoteSearch = type !== 'category' && remoteSearch
+  const effectiveSearchColumns =
+    check ||
+    (type === 'customer'
+      ? 'name,mobile_no,email,contact_person,customer_products'
+      : 'name')
   const getOptionsCacheKey = (searchText = '') => {
-    const normalizedSearchText = String(searchText || '').trim().toLowerCase();
-    return normalizedSearchText ? `${key}::search::${normalizedSearchText}` : key;
-  };
+    const normalizedSearchText = String(searchText || '')
+      .trim()
+      .toLowerCase()
+    return normalizedSearchText
+      ? `${key}::search::${normalizedSearchText}`
+      : key
+  }
 
   // Normalize fetched items
-  const normalizeOptions = (items = []) => items.map(item => {
-    const baseLabel = getLabel
-      ? getLabel(item)
-      : (labelKey ? item[labelKey] : item.name) || 'Unnamed';
-    const count = countKey ? Number(item[countKey] || 0) : null;
-    const label = countKey
-      ? `${baseLabel} (${count}${countLabel ? ` ${countLabel}` : ""})`
-      : baseLabel;
+  const normalizeOptions = (items = []) =>
+    items.map(item => {
+      const baseLabel = getLabel
+        ? getLabel(item)
+        : (labelKey ? item[labelKey] : item.name) || 'Unnamed'
+      const count = countKey ? Number(item[countKey] || 0) : null
+      const label = countKey
+        ? `${baseLabel} (${count}${countLabel ? ` ${countLabel}` : ''})`
+        : baseLabel
 
-    return {
-      value: getValue
-        ? getValue(item)
-        : (valueKey ? item[valueKey] : item.id),
-      label,
-      original: item,
-    };
-  });
+      return {
+        value: getValue ? getValue(item) : valueKey ? item[valueKey] : item.id,
+        label,
+        original: item
+      }
+    })
 
-  const fetchOptions = async (page = 0, searchText = '', { replace = false } = {}) => {
-    const requestId = ++requestIdRef.current;
-    fetchingRef.current = true;
-    setLoading(true);
+  const fetchOptions = async (
+    page = 0,
+    searchText = '',
+    { replace = false } = {}
+  ) => {
+    if (localOptions) return
+    const requestId = ++requestIdRef.current
+    fetchingRef.current = true
+    setLoading(true)
     try {
-      const headers = {};
-      const trimmedSearchText = String(searchText || '').trim();
-      let res = {};
-      let data = [];
+      const headers = {}
+      const trimmedSearchText = String(searchText || '').trim()
+      let res = {}
+      let data = []
 
       if (type === 'category') {
-        const urlType = customURL || apiUrl || `${API_BASE_URL}/system/searchSlugList`;
+        const urlType =
+          customURL || apiUrl || `${API_BASE_URL}/system/searchSlugList`
         const posData = customURL
           ? customParameters
           : {
-            status: customParameters.status || 'active',
-            slug: slug || source,
-            isCompanyWise,
-            ...customParameters,
-          };
+              status: customParameters.status || 'active',
+              slug: slug || source,
+              isCompanyWise,
+              ...customParameters
+            }
         res = await makeRequest(urlType, {
-          method: 'POST', headers,
-          body: posData,
-        });
-        data = customURL ? res?.data || [] : res?.data?.[0]?.sublist || [];
+          method: 'POST',
+          headers,
+          body: posData
+        })
+        data = customURL ? res?.data || [] : res?.data?.[0]?.sublist || []
       } else {
         res = await makeRequest(apiUrl || `${API_BASE_URL}/system/searchList`, {
-          method: 'POST', headers,
+          method: 'POST',
+          headers,
           body: {
             type: trimmedSearchText ? 'input' : '',
             text: trimmedSearchText,
@@ -143,283 +173,327 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
             list,
             isCompanyWise,
             curpage: page,
-            ...customParameters,
-          },
-        });
-        data = Array.isArray(res?.data) ? res.data : [];
+            ...customParameters
+          }
+        })
+        data = Array.isArray(res?.data) ? res.data : []
       }
 
       // Ignore a slower response from an older search request.
-      if (requestId !== requestIdRef.current) return [];
+      if (requestId !== requestIdRef.current) return []
 
-      const normalized = normalizeOptions(data);
-      setOptions((previous) => {
-        if (replace) return normalized;
-        const existingIds = new Set(previous.map((item) => String(item.value)));
-        const uniqueNew = normalized.filter((item) => !existingIds.has(String(item.value)));
-        return [...previous, ...uniqueNew];
-      });
-      setHasMore(Boolean(res?.loadstate));
+      const normalized = normalizeOptions(data)
+      setOptions(previous => {
+        if (replace) return normalized
+        const existingIds = new Set(previous.map(item => String(item.value)))
+        const uniqueNew = normalized.filter(
+          item => !existingIds.has(String(item.value))
+        )
+        return [...previous, ...uniqueNew]
+      })
+      setHasMore(Boolean(res?.loadstate))
 
-      if (cache) cacheStore.set(getOptionsCacheKey(trimmedSearchText), normalized);
-      if (showRecent && !trimmedSearchText) {
-        localStorage.setItem(`recent_${key}`, JSON.stringify(data.slice(0, 5)));
+      if (cache)
+        cacheStore.set(getOptionsCacheKey(trimmedSearchText), normalized)
+      if (source !== 'dealers' && showRecent && !trimmedSearchText) {
+        localStorage.setItem(`recent_${key}`, JSON.stringify(data.slice(0, 5)))
       }
-      return normalized;
+      return normalized
     } catch (fetchError) {
       if (requestId === requestIdRef.current) {
-        console.error('SmartSelectInput load error:', fetchError);
-        if (replace) setOptions([]);
+        console.error('SmartSelectInput load error:', fetchError)
+        if (replace) setOptions([])
       }
-      return [];
+      return []
     } finally {
       if (requestId === requestIdRef.current) {
-        fetchingRef.current = false;
-        setLoading(false);
+        fetchingRef.current = false
+        setLoading(false)
       }
     }
-  };
+  }
 
   // Keep the dropdown empty initially. The initial list is loaded only when the user focuses the control.
   useEffect(() => {
     if (preload) {
-      const cachedOptions = cache ? cacheStore.get(key) : null;
+      const cachedOptions = cache ? cacheStore.get(key) : null
       if (cachedOptions) {
-        setOptions(cachedOptions);
-        initialOptionsLoadedRef.current = true;
-        return;
+        setOptions(cachedOptions)
+        initialOptionsLoadedRef.current = true
+        return
       }
-      initialOptionsLoadedRef.current = true;
-      const recent = localStorage.getItem(`recent_${key}`);
-      if (recent) setOptions(normalizeOptions(JSON.parse(recent)));
-      else fetchOptions();
+      initialOptionsLoadedRef.current = true
+      const recent = cache && localStorage.getItem(`recent_${key}`)
+      if (recent) setOptions(normalizeOptions(JSON.parse(recent)))
+      else fetchOptions()
     }
-  }, []);
+  }, [])
 
   useEffect(() => {
-    if (!usesRemoteSearch) return undefined;
+    if (!usesRemoteSearch) return undefined
 
-    const searchText = String(inputValue || '').trim();
+    const searchText = String(inputValue || '').trim()
     if (searchText.length < Math.max(1, Number(minSearchChars) || 1)) {
-      requestIdRef.current += 1;
-      fetchingRef.current = false;
-      setLoading(false);
-      setOptions(cacheStore.get(key) || []);
-      return undefined;
+      requestIdRef.current += 1
+      fetchingRef.current = false
+      setLoading(false)
+      if (source === 'dealers') {
+        if (initialOptionsLoadedRef.current) fetchOptions(0, '', { replace: true })
+        else setOptions([])
+      } else setOptions(cacheStore.get(key) || [])
+      return undefined
     }
 
-    const cachedOptions = cache ? cacheStore.get(getOptionsCacheKey(searchText)) : null;
+    const cachedOptions = cache
+      ? cacheStore.get(getOptionsCacheKey(searchText))
+      : null
     if (cachedOptions) {
-      requestIdRef.current += 1;
-      fetchingRef.current = false;
-      setLoading(false);
-      setOptions(cachedOptions);
-      return undefined;
+      requestIdRef.current += 1
+      fetchingRef.current = false
+      setLoading(false)
+      setOptions(cachedOptions)
+      return undefined
     }
 
     const timeoutId = window.setTimeout(() => {
-      fetchOptions(0, searchText, { replace: true });
-    }, Math.max(0, Number(searchDebounceMs) || 0));
+      fetchOptions(0, searchText, { replace: true })
+    }, Math.max(0, Number(searchDebounceMs) || 0))
 
-    return () => window.clearTimeout(timeoutId);
-  }, [inputValue, usesRemoteSearch, searchDebounceMs, minSearchChars]);
+    return () => window.clearTimeout(timeoutId)
+  }, [inputValue, usesRemoteSearch, searchDebounceMs, minSearchChars])
   const handleScroll = () => {
-    const listEl = listRef.current;
-    if (!listEl) return;
+    const listEl = listRef.current
+    if (!listEl) return
 
-    const { scrollHeight, clientHeight, scrollTop } = listEl._outerRef;
+    const { scrollHeight, clientHeight, scrollTop } = listEl._outerRef
 
     // If user scrolled near bottom
-    if (scrollHeight - scrollTop - clientHeight < 50 && hasMore && !fetchingRef.current) {
-      const nextPage = Number(page) + 1;
-      setPage(nextPage);
-      fetchOptions(nextPage, usesRemoteSearch ? inputValue : '');
+    if (
+      scrollHeight - scrollTop - clientHeight < 50 &&
+      hasMore &&
+      !fetchingRef.current
+    ) {
+      const nextPage = Number(page) + 1
+      setPage(nextPage)
+      fetchOptions(nextPage, usesRemoteSearch ? inputValue : '')
     }
-  };
+  }
   useEffect(() => {
-    let alive = true;
+    let alive = true
 
-    const toIdArray = (v) => {
-      if (Array.isArray(v)) return v.map(String).map(s => s.trim()).filter(Boolean);
-      if (v === null || v === undefined) return [];
+    const toIdArray = v => {
+      if (Array.isArray(v))
+        return v
+          .map(String)
+          .map(s => s.trim())
+          .filter(Boolean)
+      if (v === null || v === undefined) return []
       return String(v)
         .split(',')
         .map(s => s.trim())
-        .filter(Boolean);
-    };
+        .filter(Boolean)
+    }
 
-    const ids = toIdArray(value);
+    const ids = toIdArray(value)
 
     // If value is cleared, clear internal selection and exit
     const isCleared =
       (multi && ids.length === 0) ||
-      (!multi && (value === null || value === undefined || String(value).trim() === ''));
+      (!multi &&
+        (value === null || value === undefined || String(value).trim() === ''))
 
-    const applyMatch = (pool) => {
-      if (!alive) return;
-      const matched = pool.filter(opt => ids.includes(String(opt.value)));
-      setInternalValue(multi ? matched : (matched[0] ?? null));
-    };
+    const applyMatch = pool => {
+      if (!alive) return
+      const matched = pool.filter(opt => ids.includes(String(opt.value)))
+      setInternalValue(multi ? matched : matched[0] ?? null)
+    }
 
     if (isCleared) {
-      transientOptionRef.current = null;
-      setInternalValue(multi ? [] : null);
-      return () => { alive = false; };
+      transientOptionRef.current = null
+      setInternalValue(multi ? [] : null)
+      return () => {
+        alive = false
+      }
     }
 
-    const transientOption = transientOptionRef.current;
+    const transientOption = transientOptionRef.current
     if (transientOption && ids.includes(String(transientOption.value))) {
-      applyMatch([transientOption]);
-      return () => { alive = false; };
+      applyMatch([transientOption])
+      return () => {
+        alive = false
+      }
     }
 
-    if (selectedOption?.value !== undefined && ids.includes(String(selectedOption.value))) {
-      applyMatch([selectedOption]);
-      return () => { alive = false; };
+    if (
+      selectedOption?.value !== undefined &&
+      ids.includes(String(selectedOption.value))
+    ) {
+      applyMatch([selectedOption])
+      return () => {
+        alive = false
+      }
     }
 
-    const cached = cacheStore.get(key);
+    if (localOptions) {
+      applyMatch(localOptions)
+      return
+    }
+    const cached = cache ? cacheStore.get(key) : null
 
     if (cached && cached.length) {
-      applyMatch(cached);
+      applyMatch(cached)
     } else {
-      (async () => {
+      ;(async () => {
         try {
-          await fetchOptions(); // should populate cacheStore for `key`
+          const loaded = await fetchOptions()
         } finally {
-          const fresh = cacheStore.get(key) || [];
-          applyMatch(fresh);
+          const fresh = loaded || []
+          applyMatch(fresh)
         }
-      })();
+      })()
     }
 
-    return () => { alive = false; };
-  }, [value, key, multi, selectedOption]);
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (!containerRef.current?.contains(event.target) && !dropdownRef.current?.contains(event.target)) {
-        setShowDropdown(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [showDropdown]);
+      alive = false
+    }
+  }, [value, key, multi, selectedOption, localOptions])
 
   useEffect(() => {
-    if (!showDropdown || !dropdownPortal) return undefined;
+    const handleClickOutside = event => {
+      if (
+        !containerRef.current?.contains(event.target) &&
+        !dropdownRef.current?.contains(event.target)
+      ) {
+        setShowDropdown(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [showDropdown])
+
+  useEffect(() => {
+    if (!showDropdown || !dropdownPortal) return undefined
 
     const updateDropdownPosition = () => {
-      const rect = containerRef.current?.getBoundingClientRect();
-      if (!rect) return;
+      const rect = containerRef.current?.getBoundingClientRect()
+      if (!rect) return
       setDropdownPosition({
         left: rect.left,
         top: rect.bottom + 4,
-        width: rect.width,
-      });
-    };
+        width: rect.width + 100
+      })
+    }
 
-    updateDropdownPosition();
-    window.addEventListener('resize', updateDropdownPosition);
-    window.addEventListener('scroll', updateDropdownPosition, true);
+    updateDropdownPosition()
+    window.addEventListener('resize', updateDropdownPosition)
+    window.addEventListener('scroll', updateDropdownPosition, true)
     return () => {
-      window.removeEventListener('resize', updateDropdownPosition);
-      window.removeEventListener('scroll', updateDropdownPosition, true);
-    };
-  }, [showDropdown, dropdownPortal]);
-  const handleSelect = (item) => {
-    if (isLocked) return;
-    if (transientOptionRef.current && String(transientOptionRef.current.value) !== String(item.value)) {
-      transientOptionRef.current = null;
+      window.removeEventListener('resize', updateDropdownPosition)
+      window.removeEventListener('scroll', updateDropdownPosition, true)
+    }
+  }, [showDropdown, dropdownPortal])
+  const handleSelect = item => {
+    if (isLocked || item.disabled) return
+    if (
+      transientOptionRef.current &&
+      String(transientOptionRef.current.value) !== String(item.value)
+    ) {
+      transientOptionRef.current = null
     }
 
     if (multi) {
-      let selected = Array.isArray(internalValue) ? [...internalValue] : [];
-      const already = selected.find(v => v.value === item.value);
-      selected = already ? selected.filter(v => v.value !== item.value) : [...selected, item];
-      setInternalValue(selected);
-      onSelect?.(selected.map(i => i.value).join(','));
-      onObjectSelect?.(item);
+      let selected = Array.isArray(internalValue) ? [...internalValue] : []
+      const already = selected.find(v => v.value === item.value)
+      selected = already
+        ? selected.filter(v => v.value !== item.value)
+        : [...selected, item]
+      setInternalValue(selected)
+      onSelect?.(selected.map(i => i.value).join(','))
+      onObjectSelect?.(item)
     } else {
-      setInternalValue(item);
-      setInputValue('');  // reset after select
-      setShowDropdown(false);
-      onSelect?.(item.value);
-      onObjectSelect?.(item);
+      setInternalValue(item)
+      setInputValue('') // reset after select
+      setShowDropdown(false)
+      onSelect?.(item.value)
+      onObjectSelect?.(item)
     }
-  };
+  }
 
   const selectCreatedOption = (item = {}) => {
-    const option = item?.value && item?.label
-      ? item
-      : normalizeOptions([item?.original || item])[0];
+    const option =
+      item?.value && item?.label
+        ? item
+        : normalizeOptions([item?.original || item])[0]
 
-    if (!option) return;
+    if (!option) return
 
     if (cacheCreatedOption) {
-      setOptions((current) => {
-        const withoutDuplicate = current.filter((existing) => String(existing.value) !== String(option.value));
-        const nextOptions = [option, ...withoutDuplicate];
-        cacheStore.set(key, nextOptions);
-        return nextOptions;
-      });
+      setOptions(current => {
+        const withoutDuplicate = current.filter(
+          existing => String(existing.value) !== String(option.value)
+        )
+        const nextOptions = [option, ...withoutDuplicate]
+        cacheStore.set(key, nextOptions)
+        return nextOptions
+      })
     } else {
-      transientOptionRef.current = option;
+      transientOptionRef.current = option
     }
 
-    handleSelect(option);
-  };
+    handleSelect(option)
+  }
 
   const handleAddNew = () => {
-    if (isLocked || typeof addNewFunction !== "function") return;
-    setShowDropdown(false);
+    if (isLocked || typeof addNewFunction !== 'function') return
+    setShowDropdown(false)
     addNewFunction({
-      searchText: inputValue || "",
+      searchText: inputValue || '',
       selectOption: selectCreatedOption,
-      refreshOptions: handleRefresh,
-    });
-  };
+      refreshOptions: handleRefresh
+    })
+  }
 
   const handleClear = () => {
-    if (isLocked) return;
+    if (isLocked) return
 
-    transientOptionRef.current = null;
-    setInternalValue(multi ? [] : null);
-    setInputValue(null);
-    setShowDropdown(false);
-    onSelect?.('');
-    onObjectSelect?.({});
-  };
-  const capitalize = s => s.charAt(0).toUpperCase() + s.slice(1);
+    transientOptionRef.current = null
+    setInternalValue(multi ? [] : null)
+    setInputValue('')
+    setShowDropdown(false)
+    onSelect?.('')
+    onObjectSelect?.({})
+  }
+  const capitalize = s => s.charAt(0).toUpperCase() + s.slice(1)
   const handleRefresh = () => {
-    if (isLocked) return;
+    if (localOptions) return config.onRefresh?.()
+    if (isLocked) return
 
-    const searchText = usesRemoteSearch ? String(inputValue || '').trim() : '';
-    const cachePrefix = `${key}::search::`;
-    Array.from(cacheStore.keys()).forEach((cacheKey) => {
+    const searchText = usesRemoteSearch ? String(inputValue || '').trim() : ''
+    const cachePrefix = `${key}::search::`
+    Array.from(cacheStore.keys()).forEach(cacheKey => {
       if (cacheKey === key || cacheKey.startsWith(cachePrefix)) {
-        cacheStore.delete(cacheKey);
+        cacheStore.delete(cacheKey)
       }
-    });
-    localStorage.removeItem(`recent_${key}`);
-    setPage(0);
-    setOptions([]);
-    fetchOptions(0, searchText, { replace: true });
-  };
+    })
+    localStorage.removeItem(`recent_${key}`)
+    setPage(0)
+    setOptions([])
+    fetchOptions(0, searchText, { replace: true })
+  }
 
   const handleInputFocus = () => {
-    if (isLocked) return;
+    if (isLocked) return
 
-    setShowDropdown(true);
+    setShowDropdown(true)
 
-    if (initialOptionsLoadedRef.current || fetchingRef.current) return;
+    if (initialOptionsLoadedRef.current || fetchingRef.current) return
 
-    initialOptionsLoadedRef.current = true;
-    setPage(0);
-    fetchOptions(0, "", { replace: true });
-  };
+    initialOptionsLoadedRef.current = true
+    setPage(0)
+    fetchOptions(0, '', { replace: true })
+  }
   // const handleNew = (rowData) => {
 
   //     // check type
@@ -455,60 +529,93 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
 
   // Remote results may match fields that are not part of the visible label
   // (for example a product serial number), so do not filter them again locally.
-  const filteredOptions = !usesRemoteSearch && inputValue
-    ? options.filter(opt =>
-      opt.label && opt.label.toLowerCase().includes(inputValue.toLowerCase())
-    )
-    : options;
+  const availableOptions = localOptions || options
+  const filteredOptions =
+    !usesRemoteSearch && inputValue
+      ? availableOptions.filter(
+          opt =>
+            opt.label &&
+            opt.label.toLowerCase().includes(inputValue.toLowerCase())
+        )
+      : availableOptions
 
   const Row = ({ index, style }) => {
-    const item = filteredOptions[index];
+    const item = filteredOptions[index]
 
     const isSelected = multi
       ? internalValue.some(v => v.value === item.value)
-      : internalValue?.value === item.value;
-    return (
-      RowTemp
-        ? (
-          <RowTemp
-            item={item}
-            isSelected={isSelected}
-            onClick={() => handleSelect(item)}
-            style={style}
-          />
-        )
-        : (
-          < div style={style} onClick={() => handleSelect(item)} className={`cursor-pointer px-4 py-2 hover:bg-gray-100 flex items-start justify-between text-sm ${isSelected && "bg-blue-50"}`} >
-            <span className="whitespace-normal wrap-break-word">
-              {item.label}
-            </span>
-            {isSelected && <Check size={16} className="text-green-600 ml-2" />}
-            {item.original.status && item.original.status != "" && <StatusIndicator status={item.original.status} />}
-          </div >
-        )
-    );
-  };
+      : internalValue?.value === item.value
+    return RowTemp ? (
+      <RowTemp
+        item={item}
+        isSelected={isSelected}
+        onClick={() => handleSelect(item)}
+        style={style}
+      />
+    ) : (
+      <div
+        style={style}
+        aria-disabled={item.disabled}
+        onClick={() => handleSelect(item)}
+        className={`${item.disabled ? "cursor-not-allowed text-slate-400" : "cursor-pointer"} px-4 py-2 hover:bg-gray-100 flex items-start justify-between text-sm ${
+          isSelected && 'bg-blue-50'
+        }`}
+      >
+        <span className='whitespace-normal wrap-break-word'>{item.label}</span>
+        {isSelected && <Check size={16} className='text-green-600 ml-2' />}
+        {item.original?.status && item.original?.status != '' && (
+          <StatusIndicator status={item.original?.status} />
+        )}
+      </div>
+    )
+  }
 
   return (
-    <div className="flex min-w-0 flex-col gap-1">
+    <div className='flex min-w-0 flex-col gap-1'>
       {(field.label || label) && (
         <DefaultLabel label={field.label || label} required={field.required} />
       )}
-      <div ref={containerRef} className="relative w-full">
+      <div ref={containerRef} className='relative w-full'>
         {multi ? (
-          <div onClick={() => { if (!isLocked) { handleInputFocus(); inputRef.current?.focus(); } }}
+          <div
+            onClick={() => {
+              if (!isLocked) {
+                handleInputFocus()
+                inputRef.current?.focus()
+              }
+            }}
             aria-disabled={isLocked}
-            className={`flex min-h-[34px] w-full flex-wrap gap-1 rounded border bg-gray-100 px-3 py-1.5 text-sm transition-all focus-within:outline-none focus-within:ring-2 focus-within:ring-purple-100 ${isLocked ? "cursor-not-allowed opacity-70" : ""} ${error ? "border-red-400 text-red-600" : "border-gray-50 text-gray-600"}`}>
+            className={`flex min-h-[28px] w-full flex-wrap gap-1 rounded border border-gray-300 px-3 py-1.5 text-sm transition-all focus-within:outline-none focus-within:ring-2 focus-within:ring-purple-100 ${
+              isLocked ? 'cursor-not-allowed opacity-70' : ''
+            } ${
+              error
+                ? 'border-red-400 text-red-600'
+                : 'border-gray-50 text-gray-600'
+            }`}
+          >
             {internalValue.map((v, i) => (
-              <span key={i} className="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-sm">
-                {v.label}
-                {!isLocked && <button onClick={(e) => {
-                  e.stopPropagation();
-                  const updated = internalValue.filter(item => item.value !== v.value);
-                  setInternalValue(updated);
-                  onObjectSelect?.(updated);
-                  onSelect?.(updated.map(i => i.value).join(','));
-                }} className="ml-1">&times;</button>}
+              <span
+                key={i}
+                className='bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-sm'
+              >
+                {isTree && v.treeLabel ? v.treeLabel : v.label}
+                {!isLocked && (
+                  <button
+                    type='button'
+                    onClick={e => {
+                      e.stopPropagation()
+                      const updated = internalValue.filter(
+                        item => item.value !== v.value
+                      )
+                      setInternalValue(updated)
+                      onObjectSelect?.(updated)
+                      onSelect?.(updated.map(i => i.value).join(','))
+                    }}
+                    className='ml-1'
+                  >
+                    &times;
+                  </button>
+                )}
               </span>
             ))}
             <input
@@ -516,14 +623,14 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
               name={id}
               onBlur={() => {
                 if (!multi && inputValue === '' && !internalValue) {
-                  setInternalValue(null);
-                  onSelect?.('');
-                  onObjectSelect?.({});
+                  setInternalValue(null)
+                  onSelect?.('')
+                  onObjectSelect?.({})
                 }
               }}
-              className="border-gray-200 text-gray-600 min-w-[120px] flex-grow border-none bg-transparent text-sm outline-none focus:outline-none"
+              className='border-gray-200 text-gray-600 min-w-[120px] flex-grow border-none bg-transparent text-sm outline-none! focus:outline-none!'
               value={inputValue}
-              onChange={(e) => !isLocked && setInputValue(e.target.value)}
+              onChange={e => !isLocked && setInputValue(e.target.value)}
               onFocus={handleInputFocus}
               disabled={isLocked}
               readOnly={isLocked}
@@ -531,74 +638,120 @@ const SmartSelectInput = ({ id, field = {}, value, onSelect, onObjectSelect, con
             />
           </div>
         ) : (
-          <div className="relative">
+          <div className='relative'>
             <input
               id={id}
               name={id}
-              type="text"
-              autoComplete="off"
+              type='text'
+              autoComplete='off'
               ref={inputRef}
               value={inputValue || internalValue?.label || ''}
-              onChange={(e) => !isLocked && setInputValue(e.target.value)}
+              onChange={e => !isLocked && setInputValue(e.target.value)}
               onFocus={handleInputFocus}
               placeholder={placeholder}
               disabled={isLocked}
               readOnly={isLocked}
-              className={`w-full rounded border border-gray-300 text-gray-700 bg-white px-3 py-1.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:opacity-70 ${error ? "border-red-400 text-red-600" : "border-gray-50 text-gray-600"}`}
+              className={`w-full rounded border border-gray-300 text-gray-700 bg-white px-3 py-1.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-purple-100 disabled:cursor-not-allowed disabled:opacity-70 ${
+                error
+                  ? 'border-red-400 text-red-600'
+                  : 'border-gray-50 text-gray-600'
+              }`}
             />
             {internalValue && !isLocked && (
-              <button type="button" onClick={handleClear}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 hover:text-red-500">
+              <button
+                type='button'
+                onClick={handleClear}
+                className='absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 hover:text-red-500'
+              >
                 &times;
               </button>
             )}
           </div>
         )}
 
-        {showDropdown && !isLocked && (!dropdownPortal || dropdownPosition) && createPortal(
-          <div ref={dropdownRef} className={`${dropdownPortal ? "fixed z-1000" : "absolute left-0 right-0 top-full z-50 mt-1"} max-h-60 rounded-sm border border-gray-300 bg-white text-sm shadow-lg`} style={dropdownPortal ? dropdownPosition : undefined} >
-            <div className="flex pr-2 pt-1 bg-blue-50 rounded-t-sm p-2 h-10 align-center justify-between">
-              {loading
-                ? (<div className="p-3 text-sm text-gray-500">Loading...</div>)
-                : (<button onClick={handleRefresh} className="hover:underline text-blue-600">Refresh List</button>)
-              }
-              {allowAddNew && typeof addNewFunction === "function" && (
-                <button type="button" onClick={handleAddNew} className="hover:underline text-blue-600"> + Add New  {label || field.label || "Item"} </button>
-              )}
-            </div>
-            {filteredOptions.length
-              ? (
+        {showDropdown &&
+          !isLocked &&
+          (!dropdownPortal || dropdownPosition) &&
+          createPortal(
+            <div
+              ref={dropdownRef}
+              className={`${
+                dropdownPortal
+                  ? 'fixed z-1000'
+                  : 'absolute left-0 right-0 top-full z-50 mt-1'
+              } max-h-60 rounded-sm border border-gray-300 bg-white text-sm shadow-lg`}
+              style={dropdownPortal ? dropdownPosition : undefined}
+            >
+              <div className='flex pr-2 pt-1 bg-blue-50 rounded-t-sm p-2 h-10 align-center justify-between'>
+                {loading ? (
+                  <div className='p-3 text-sm text-gray-500'>Loading...</div>
+                ) : (
+                  <button
+                    type='button'
+                    onClick={handleRefresh}
+                    className='hover:underline text-blue-600'
+                  >
+                    Refresh List
+                  </button>
+                )}
+                {allowAddNew && typeof addNewFunction === 'function' && (
+                  <button
+                    type='button'
+                    onClick={handleAddNew}
+                    className='hover:underline text-blue-600'
+                  >
+                    {' '}
+                    + Add New {label || field.label || 'Item'}{' '}
+                  </button>
+                )}
+              </div>
+              {isTree && filteredOptions.length ? (
+                <TreeOptions
+                  options={availableOptions}
+                  matches={filteredOptions}
+                  parentKey={parentKey}
+                  selected={multi ? internalValue : internalValue ? [internalValue] : []}
+                  multi={multi}
+                  onSelect={handleSelect}
+                />
+              ) : filteredOptions.length ? (
                 <List
                   ref={listRef}
                   height={200}
                   itemCount={filteredOptions.length}
-                  itemKey={(index) => String(filteredOptions[index]?.value ?? index)}
+                  itemKey={index =>
+                    String(filteredOptions[index]?.value ?? index)
+                  }
                   onScroll={handleScroll}
                   itemSize={rowHeight}
-                  width="100%"
+                  width='100%'
+                  style={{
+                    'scrollbar-width': 'thin',
+                    'scrollbar-color': '#cbd5e1 transparent'
+                  }}
                 >
                   {Row}
                 </List>
-              )
-              : (
-                <div className="px-4 py-5 text-sm text-gray-500">
+              ) : (
+                <div className='px-4 py-5 text-sm text-gray-500'>
                   No options found.
-                  {allowAddNew && typeof addNewFunction === "function" && (
-                    <button type="button" onClick={handleAddNew} className="ml-2 font-medium text-blue-600 hover:underline">
-                      Add New {label || field.label || "Item"}
+                  {allowAddNew && typeof addNewFunction === 'function' && (
+                    <button
+                      type='button'
+                      onClick={handleAddNew}
+                      className='ml-2 font-medium text-blue-600 hover:underline'
+                    >
+                      Add New {label || field.label || 'Item'}
                     </button>
                   )}
                 </div>
-              )
-            }
-          </div>,
-          dropdownPortal ? document.body : containerRef.current
-        )}
+              )}
+            </div>,
+            dropdownPortal ? document.body : containerRef.current
+          )}
       </div>
-      {error && (
-        <ValidationError error={error} />
-      )}
+      {error && <ValidationError error={error} />}
     </div>
-  );
-};
-export default SmartSelectInput;
+  )
+}
+export default SmartSelectInput

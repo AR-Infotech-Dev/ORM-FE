@@ -4,24 +4,15 @@ import { companyMasterSchema } from "../data/module.schema";
 import {
   getCompanyDetails,
   removeCompanyLogo,
-  removeHappyClientLogos,
-  removeCompanySignature,
   saveCompany,
   testCompanyMailConnection,
-  testCompanyDBConnection,
   uploadCompanyLogo,
-  uploadHappyClientLogos,
-  uploadCompanySignature,
 } from "../data/companyMaster.service";
 import {
   buildMailConfigPayload,
   getCompanyIdentifier,
-  getDBConnectionBadge,
   getEmailConnectionBadge,
   getLogoPathFromResponse,
-  getHappyClientLogosFromResponse,
-  getSignaturePathFromResponse,
-  getLogoUrl,
   MAIL_PROVIDER_DEFAULTS,
   normalizeCompanyData,
 } from "../utils/companyMaster.utils";
@@ -31,15 +22,12 @@ export const useCompanyMasterForm = ({ isOpen, onClose, selectedCompany, onAfter
   const [testingConnection, setTestingConnection] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [fetchingCompany, setFetchingCompany] = useState(false);
-  const [signatureRemoved, setSignatureRemoved] = useState(false);
-  const [happyClientLogosChanged, setHappyClientLogosChanged] = useState(false);
   const [formData, setFormData] = useState(companyMasterSchema.form.initialValues);
   const [errors, setErrors] = useState({});
 
   const mode = selectedCompany ? "edit" : "create";
   const companyId = getCompanyIdentifier(selectedCompany);
   const connectionEmailBadge = getEmailConnectionBadge(formData.mail_connection_status);
-  const connectionDBBadge = getDBConnectionBadge(formData.db_status);
   
   useEffect(() => {
     const fetchCompanyDetails = async () => {
@@ -49,8 +37,6 @@ export const useCompanyMasterForm = ({ isOpen, onClose, selectedCompany, onAfter
         setFetchingCompany(true);
         const res = await getCompanyDetails(companyId);
         setFormData(normalizeCompanyData(res?.data || selectedCompany));
-        setSignatureRemoved(false);
-        setHappyClientLogosChanged(false);
       } catch (error) {
         toast.error("Unable to fetch company details");
         setFormData(normalizeCompanyData(selectedCompany));
@@ -66,15 +52,11 @@ export const useCompanyMasterForm = ({ isOpen, onClose, selectedCompany, onAfter
 
     setFormData(companyMasterSchema.form.initialValues);
     setErrors({});
-    setSignatureRemoved(false);
-    setHappyClientLogosChanged(false);
   }, [selectedCompany, isOpen, companyId]);
 
   const handleClose = () => {
     setFormData(companyMasterSchema.form.initialValues);
     setErrors({});
-    setSignatureRemoved(false);
-    setHappyClientLogosChanged(false);
     onClose();
   };
 
@@ -83,13 +65,8 @@ export const useCompanyMasterForm = ({ isOpen, onClose, selectedCompany, onAfter
     setFormData((current) => ({
       ...current,
       [name]: value,
-      ...(name === "authority_sign" && !value ? { authority_sign_url: "" } : {}),
       ...(name === "mail_provider" ? (MAIL_PROVIDER_DEFAULTS[value] || {}) : {}),
     }));
-    if (name === "authority_sign") {
-      setSignatureRemoved(!value && Boolean(formData.authority_sign_url));
-    }
-    if (name === "happy_client_logos") setHappyClientLogosChanged(true);
   };
 
   const handleLogoUpload = async (event) => {
@@ -171,72 +148,20 @@ export const useCompanyMasterForm = ({ isOpen, onClose, selectedCompany, onAfter
   };
 
   const handleSave = async () => {
-    const signatureFile = formData.authority_sign instanceof File ? formData.authority_sign : null;
-    const happyClientLogoFiles = (Array.isArray(formData.happy_client_logos) ? formData.happy_client_logos : [])
-      .filter((file) => file instanceof File)
-      .slice(0, 5);
     const payload = { ...formData, ...buildMailConfigPayload(formData) };
-    delete payload.authority_sign;
-    delete payload.authority_sign_url;
-    delete payload.happy_client_logos;
-    delete payload.footer_logos;
     if (!validatePayload(payload)) return;
+    for (const field of Object.keys(payload)) {
+      if (!(field in companyMasterSchema.form.initialValues)) delete payload[field];
+    }
+    if (!payload.tally_sync_apikey) delete payload.tally_sync_apikey;
 
     try {
       setLoading(true);
       const res = await saveCompany({ mode, companyId, payload });
 
       if (res.success) {
-        const savedCompanyId = companyId || res?.data?.insertId || res?.data?.data?.insertId || res?.insertId;
-        if (!savedCompanyId) {
-          toast.error("Company was saved, but its ID was not returned for signature upload.");
-          return;
-        }
-
-        if (signatureFile) {
-          const signatureResponse = await uploadCompanySignature({ companyId: savedCompanyId, file: signatureFile });
-          if (!signatureResponse.success) {
-            toast.error(signatureResponse.message || "Company was saved, but signature upload failed.");
-            return;
-          }
-          const signaturePath = getSignaturePathFromResponse(signatureResponse);
-          setFormData((current) => ({ ...current, authority_sign_url: signaturePath, authority_sign: signaturePath ? { name: signaturePath.split("/").pop(), url: getLogoUrl(signaturePath), existing: true } : null }));
-        } else if (signatureRemoved && companyId) {
-          const removeResponse = await removeCompanySignature(companyId);
-          if (!removeResponse.success) {
-            toast.error(removeResponse.message || "Company was saved, but signature removal failed.");
-            return;
-          }
-        }
-
-        if (happyClientLogoFiles.length) {
-          const logosResponse = await uploadHappyClientLogos({ companyId: savedCompanyId, files: happyClientLogoFiles });
-          if (!logosResponse.success) {
-            toast.error(logosResponse.message || "Company was saved, but happy client logos upload failed.");
-            return;
-          }
-          const uploadedLogos = getHappyClientLogosFromResponse(logosResponse);
-          setFormData((current) => ({
-            ...current,
-            happy_client_logos: uploadedLogos.map((logo, index) => ({
-              name: logo.name || `Client ${index + 1}`,
-              path: logo.path || logo.url,
-              url: getLogoUrl(logo.path || logo.url),
-              existing: true,
-            })),
-          }));
-        } else if (happyClientLogosChanged && companyId) {
-          const removeLogosResponse = await removeHappyClientLogos(companyId);
-          if (!removeLogosResponse.success) {
-            toast.error(removeLogosResponse.message || "Company was saved, but happy client logos removal failed.");
-            return;
-          }
-        }
-
         toast.success(res?.message || `Company ${mode === "create" ? "created" : "updated"} successfully`);
         setFormData(companyMasterSchema.form.initialValues);
-        setSignatureRemoved(false);
-        setHappyClientLogosChanged(false);
         onClose();
         onAfterSave?.();
         return;
@@ -295,50 +220,6 @@ export const useCompanyMasterForm = ({ isOpen, onClose, selectedCompany, onAfter
       setTestingConnection(false);
     }
   };
-  const handleTestDBConnection = async () => {
-    const payload = {
-      ...formData,
-      status: formData.status || "active",
-    };
-
-    if (!validatePayload(payload)) return;
-
-    try {
-      setTestingConnection(true);
-      const res = await testCompanyDBConnection({
-        company_id: formData.company_id || companyId || null,
-        db_host: formData.db_host,
-        db_name: formData.db_name,
-        db_port: formData.db_port,
-        db_username: formData.db_username,
-        db_password: formData.db_password,
-      });
-
-      if (res.success) {
-        toast.success(res.message || "DB connection successful");
-        setFormData((current) => ({
-          ...current,
-          db_status: "connected",
-        }));
-        return;
-      }
-
-      toast.error(res.message || "DB connection failed");
-      setFormData((current) => ({
-        ...current,
-        db_status: "not_connected",
-      }));
-    } catch (error) {
-      toast.error(error.message || "DB connection failed");
-      setFormData((current) => ({
-        ...current,
-        db_status: "failed",
-      }));
-    } finally {
-      setTestingConnection(false);
-    }
-  };
-  // testCompanyDBConnection
   return {
     companyId,
     loading,
@@ -348,13 +229,11 @@ export const useCompanyMasterForm = ({ isOpen, onClose, selectedCompany, onAfter
     formData,
     errors,
     connectionEmailBadge,
-    connectionDBBadge,
     handleClose,
     handleChange,
     handleLogoUpload,
     handleRemoveLogo,
     handleSave,
     handleTestEmailConnection,
-    handleTestDBConnection
   };
 };

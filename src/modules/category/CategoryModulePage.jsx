@@ -1,3 +1,4 @@
+import { useModuleMenu } from "@shared/useModuleMenu";
 import { useEffect, useState } from "react";
 import { useAppSelector, useModuleFilters } from "@store/hooks";
 import { getNextSortConfig } from "@utils/sorting";
@@ -15,6 +16,7 @@ import { useCategoriesModule } from "./hooks/useCategoriesModule";
 import { useCategoriesTableConfig } from "./hooks/useCategoriesTableConfig";
 
 function CategoryModulePage({ menu_id }) {
+  const { title, description } = useModuleMenu(categoryModuleSchema);
   const resolvedMenuID = menu_id || categoryModuleSchema.menu_id || null;
   const permissions = useMenuPermissions(resolvedMenuID);
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -74,8 +76,8 @@ function CategoryModulePage({ menu_id }) {
   return (
     <>
       <ModulePageLayout
-        title={categoryModuleSchema.title}
-        description={categoryModuleSchema.description}
+        title={title}
+        description={description}
         controls={
           <ModuleControls
             canCreate={permissions.canAdd}

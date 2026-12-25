@@ -5,6 +5,7 @@ import {
   deleteDealers,
   selectDealersPagination,
   selectDealersPage,
+  selectDealersTab,
   selectDealersLoading,
   selectDealersDeleting,
   selectDealersSelectedRowIds,
@@ -13,7 +14,6 @@ import {
   selectDealersRequestList
 } from '../data/dealer.slice'
 import * as DealersActions from '../data/dealer.slice'
-import { useState } from 'react'
 export const useDealersModule = ({ filterState }) => {
   const dispatch = useAppDispatch()
   const isRequestList = useAppSelector(selectDealersRequestList)
@@ -22,12 +22,13 @@ export const useDealersModule = ({ filterState }) => {
   const loading = useAppSelector(selectDealersLoading)
   const deleting = useAppSelector(selectDealersDeleting)
   const page = useAppSelector(selectDealersPage)
+  const tab = useAppSelector(selectDealersTab)
   const requestCount = useAppSelector(selectDealersRequestCount)
   const DealerList = useAppSelector(selectDealersRows)
 
   const getDealerList = async () => {
     const action = await dispatch(
-      fetchDealers({ filterState, page, isRequestList })
+      fetchDealers({ filterState, page, isRequestList, tab })
     )
     if (fetchDealers.rejected.match(action)) {
       toast.error(action.payload || 'Error while fetching Dealers')
@@ -77,6 +78,7 @@ export const useDealersModule = ({ filterState }) => {
       toast.error(action.payload)
     }
   }
+  const handleTabChange = key => dispatch(DealersActions.setDealersTab(key))
 
   const handleDeleteRow = async row => {
     const rowId = row?.Dealer_id ?? row?._id ?? row?.id
@@ -103,12 +105,14 @@ export const useDealersModule = ({ filterState }) => {
   return {
     pagination,
     page,
+    tab,
     loading,
     deleting,
     selectedRowIds,
     requestCount,
     isRequestList,
     handlePageChange,
+    handleTabChange,
     handleRequestList,
     getDealerList,
     handleToggleRow,

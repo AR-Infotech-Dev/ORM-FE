@@ -7,6 +7,7 @@ const initialState = {
   requestCount: 0, // -> request count
   pagination: {}, // -> API pagination info
   page: 1, // -> current page
+  tab: 'all',
   loading: false, // -> Dealers fetch चालू आहे का
   deleting: false, // -> delete चालू आहे का
   selectedRowIds: [], // -> selected user ids
@@ -15,8 +16,8 @@ const initialState = {
 
 export const fetchDealers = createAsyncThunk(
   'dealers/fetchDealers',
-  async ({ filterState, page, isRequestList }, { rejectWithValue }) => {
-    const res = await getDealersList({ filterState, page, isRequestList })
+  async ({ filterState, page, isRequestList, tab }, { rejectWithValue }) => {
+    const res = await getDealersList({ filterState, page, isRequestList, tab })
 
     if (!res.success) {
       return rejectWithValue(res?.message || 'Error while fetching Dealers')
@@ -54,6 +55,11 @@ const dealersSlice = createSlice({
     },
     setDealersPage (state, action) {
       state.page = action.payload || 1
+    },
+    setDealersTab (state, action) {
+      state.tab = action.payload || 'all'
+      state.page = 1
+      state.selectedRowIds = []
     },
     setDealersRows (state, action) {
       state.rows = action.payload || []
@@ -108,6 +114,7 @@ const dealersSlice = createSlice({
 
 export const {
   setDealersPage,
+  setDealersTab,
   setDealersRows,
   setDealersLoading,
   setDealersDeleting,
@@ -122,6 +129,7 @@ export default dealersSlice.reducer
 export const selectDealersRows = state => state.dealers.rows
 export const selectDealersPagination = state => state.dealers.pagination
 export const selectDealersPage = state => state.dealers.page
+export const selectDealersTab = state => state.dealers.tab
 export const selectDealersLoading = state => state.dealers.loading
 export const selectDealersDeleting = state => state.dealers.deleting
 export const selectDealersSelectedRowIds = state => state.dealers.selectedRowIds

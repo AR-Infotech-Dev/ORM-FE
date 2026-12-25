@@ -1,5 +1,3 @@
-import ActionButton from "../../components/ui/ActionButton";
-
 function ModulePageLayout({
   title,
   description,

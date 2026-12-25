@@ -1,46 +1,91 @@
-import { makeRequest } from "@/api/httpClient";
-import { productsModuleSchema } from "./module.schema";
+import { makeRequest } from '@/api/httpClient'
+import { productsModuleSchema } from './module.schema'
+
+export const getTallyStockPreview = () =>
+  makeRequest(productsModuleSchema.api.tallyPreview, {
+    method: 'POST',
+    body: {},
+    timeout: 90000
+  })
+
+export const syncTallyStock = version =>
+  makeRequest(productsModuleSchema.api.tallyStockSync, {
+    method: 'POST',
+    body: version ? { version } : {},
+    timeout: 90000
+  })
+
+export const saveTallyItemCode = key =>
+  makeRequest(productsModuleSchema.api.tallyItemCode, {
+    method: 'POST',
+    body: { key },
+    timeout: 90000
+  })
+
+export const importTallyProducts = body =>
+  makeRequest(productsModuleSchema.api.tallyImport, {
+    method: 'POST',
+    body,
+    timeout: 90000
+  })
 
 export const getProductsList = async ({ page, filterState }) => {
-    return await makeRequest(productsModuleSchema.api.list, {
-        method: "POST",
-        body: {
-            status: "active",
-            page,
-            searchText: filterState.searchText,
-            filters: filterState.filters,
-            order: filterState.order,
-            order_by: filterState.order_by,
-        },
-    });
+  return await makeRequest(productsModuleSchema.api.list, {
+    method: 'POST',
+    body: {
+      status: 'active',
+      page,
+      searchText: filterState.searchText,
+      filters: filterState.filters,
+      order: filterState.order,
+      order_by: filterState.order_by
+    }
+  })
 }
 
-export const deleteProduct = async (selectedRowIds) => {
-    return await makeRequest(productsModuleSchema.api.delete, {
-        method: "POST",
-        body: {
-            action: "delete",
-            ids: selectedRowIds,
-        },
-    });
+export const deleteProduct = async selectedRowIds => {
+  return await makeRequest(productsModuleSchema.api.delete, {
+    method: 'POST',
+    body: {
+      action: 'delete',
+      ids: selectedRowIds
+    }
+  })
 }
 
-export const getProductDetails = async (productId) => {
-    return await makeRequest(`${productsModuleSchema.api.edit}/${productId}`, {
-        method: "GET",
-    });
+export const getProductDetails = async productId => {
+  return await makeRequest(`${productsModuleSchema.api.edit}/${productId}`, {
+    method: 'GET'
+  })
 }
 
 export const saveProduct = async ({ mode, productId, payload }) => {
-    const saveUrl =
-        mode === "create"
-            ? productsModuleSchema.api.create
-            : `${productsModuleSchema.api.edit}/${productId}`;
-    const method = mode === "create" ? "PUT" : "POST";
+  const saveUrl =
+    mode === 'create'
+      ? productsModuleSchema.api.create
+      : `${productsModuleSchema.api.edit}/${productId}`
+  const method = mode === 'create' ? 'PUT' : 'POST'
 
-    return await makeRequest(saveUrl, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-    });
+  return await makeRequest(saveUrl, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+}
+
+export const deleteProductImage = (productId, name) =>
+  makeRequest(`/products/${productId}/images/${encodeURIComponent(name)}`, {
+    method: 'DELETE',
+    body: {}
+  })
+
+export const uploadProductImages = async (productId, file) => {
+  const data = new FormData()
+
+  data.append('product_images', file)
+
+  return await makeRequest(`/products/${productId}/images`, {
+    method: 'POST',
+    body: data
+  })
 }
