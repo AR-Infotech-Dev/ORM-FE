@@ -28,8 +28,8 @@ export const ordersModuleSchema = {
     { key: 'rejected', label: 'Rejected' },
     { key: 'waiting', label: 'Waiting' },
     { key: 'confirmed', label: 'Confirmed' },
-    { key: 'packed', label: 'Packed' },
-    { key: 'dispatched', label: 'Dispatched' }
+    { key: 'partial', label: 'Partial Invoiced' },
+    { key: 'invoiced', label: 'Invoiced' }
   ],
   defaultColumns: [
     'order_id',

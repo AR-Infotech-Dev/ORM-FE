@@ -1848,6 +1848,26 @@ table {
   background: #ffffff;
 }
 
+/* Dashboard Recent Orders is a compact table and should not inherit the
+   module table's desktop minimum width or block-row layout. */
+.recent-orders-table {
+  width: 100% !important;
+  min-width: 0 !important;
+  table-layout: fixed;
+}
+
+.recent-orders-table thead,
+.recent-orders-table tbody {
+  display: table-row-group;
+}
+
+.recent-orders-table thead tr,
+.recent-orders-table tbody tr {
+  display: table-row;
+  width: 100%;
+  table-layout: fixed;
+}
+
 thead,
 tbody {
   display: block;

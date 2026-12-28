@@ -371,42 +371,28 @@ export const companySettingSchema = {
               { label: 'Yes', value: '1' },
               { label: 'No', value: '0' }
             ],
-            gridSpan: 6
-          },
+            gridSpan: 4
+          }
+        ]
+      },
+      {
+        fields: [
           {
             name: 'tally_sync_orm_company_id',
             label: 'ORM Company ID',
             type: 'text',
             readOnly: true,
             placeholder: 'Assigned on save',
-            gridSpan: 6
+            gridSpan: 6,
+            visibleWhen: values => values.is_tally_sync === '1'
           },
           {
-            name: 'tally_sync_orm_company_id',
-            label: 'ORM Company ID',
+            name: 'tally_sync_company_id',
+            label: 'Tally Company ID',
             type: 'text',
-            readOnly: true,
-            placeholder: 'Assigned on save',
-            gridSpan: 6
-          },
-          {
-            name: 'tally_sync_on_approval',
-            label: 'Push to Tally on Approval',
-            type: 'radio',
-            gridSpan: 12,
-            visibleWhen: values => values.is_tally_sync === '1',
-            options: [
-              { label: 'Sales Invoice', value: 'invoice' },
-              { label: 'Sales Order', value: 'order' }
-            ]
-          },
-          {
-            name: 'tally_sync_voucher_type',
-            label: 'Voucher Type',
-            type: 'text',
-            readOnly: true,
-            placeholder: 'eg. Sales',
-            gridSpan: 6
+            placeholder: '02',
+            gridSpan: 6,
+            visibleWhen: values => values.is_tally_sync === '1'
           }
         ]
       },
@@ -418,14 +404,16 @@ export const companySettingSchema = {
             label: 'Tally Sync Host',
             type: 'text',
             placeholder: 'https://sync.flowups.in',
-            gridSpan: 8
+            gridSpan: 6,
+            visibleWhen: values => values.is_tally_sync === '1'
           },
           {
             name: 'tally_sync_api_path',
             label: 'API Path',
             type: 'text',
             placeholder: '/api/v1',
-            gridSpan: 4
+            gridSpan: 6,
+            visibleWhen: values => values.is_tally_sync === '1'
           }
         ]
       },
@@ -436,30 +424,45 @@ export const companySettingSchema = {
             name: 'tally_sync_client_id',
             label: 'Client ID',
             type: 'text',
-            gridSpan: 8
+            gridSpan: 6,
+            visibleWhen: values => values.is_tally_sync === '1'
           },
-          {
-            name: 'tally_sync_company_id',
-            label: 'Tally Company ID',
-            type: 'text',
-            placeholder: '02',
-            gridSpan: 4
-          }
-        ]
-      },
-      {
-        columns: 1,
-        fields: [
           {
             name: 'tally_sync_apikey',
             label: 'API Key',
             type: 'password',
             placeholder: 'Leave blank to keep saved key',
-            gridSpan: 12
+            gridSpan: 6,
+            visibleWhen: values => values.is_tally_sync === '1'
           }
         ]
       },
       {
+        fields: [
+          {
+            name: 'tally_sync_on_approval',
+            label: 'Push to Tally on Approval',
+            type: 'radio',
+            gridSpan: 6,
+            visibleWhen: values => values.is_tally_sync === '1',
+            options: [
+              { label: 'Sales Invoice', value: 'invoice' },
+              { label: 'Sales Order', value: 'order' }
+            ]
+          },
+          {
+            name: 'tally_sync_voucher_type',
+            label: 'Voucher Type',
+            type: 'text',
+            readOnly: false,
+            placeholder: 'eg. Sales',
+            gridSpan: 6,
+            visibleWhen: values => values.is_tally_sync === '1'
+          }
+        ]
+      },
+      {
+        title: 'Others',
         columns: 2,
         fields: [
           {

@@ -1,0 +1,86 @@
+.module-toolbar-right:has(.module-tabs) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.module-tabs {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.module-tabs:has([aria-pressed='true'])::before {
+  content: '';
+  position: absolute;
+  inset: 2px auto 2px 0;
+  width: var(--tab-width);
+  transform: translateX(var(--tab-left));
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  background: white;
+  box-shadow: 0 1px 3px #0f172a12;
+  transition: transform 160ms ease, width 160ms ease;
+}
+
+.module-tabs > button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.module-tabs.is-compact > button {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.module-tabs > button[aria-pressed='true'],
+.module-tabs > button:enabled:hover {
+  color: var(--primary);
+}
+
+.module-tabs > button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.module-tabs > button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.module-tab-count {
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.module-tabs > button[aria-pressed='true'] .module-tab-count {
+  background: #dbeafe;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-tabs::before {
+    transition: none;
+  }
+}

@@ -1,8 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Activity, AlertTriangle, Building2, CalendarDays, CheckCircle2, Ticket, UserCheck, Users } from "lucide-react";
-import { emptyDashboardData } from "../data/module.schema";
-import { getDashboard } from "../data/dashboard.service";
-import { getRoleLabel, isAdminRole } from "../utils/dashboard.utils";
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import {
+  Activity,
+  AlertTriangle,
+  Building2,
+  CalendarDays,
+  CheckCircle2,
+  Ticket,
+  UserCheck,
+  Users
+} from 'lucide-react'
+import { emptyDashboardData } from '../data/module.schema'
+import { getDashboard } from '../data/dashboard.service'
+import { getRoleLabel, isAdminRole } from '../utils/dashboard.utils'
 
 const statIconMap = {
   customers: Users,
@@ -14,67 +23,71 @@ const statIconMap = {
   myOpen: Ticket,
   myFollowups: CalendarDays,
   closed: CheckCircle2,
-  overdue: AlertTriangle,
-};
+  overdue: AlertTriangle
+}
 
-export const useDashboardData = ({ roleSlug = "user" } = {}) => {
-  const [dashboardData, setDashboardData] = useState(emptyDashboardData);
+export const useDashboardData = ({ roleSlug = 'user' } = {}) => {
+  const [dashboardData, setDashboardData] = useState(emptyDashboardData)
   const [dashboardFilter, setDashboardFilter] = useState({
     from_date: null,
-    to_date: null,
-  });
-  const [loadingDashboard, setLoadingDashboard] = useState(true);
-  const [dashboardError, setDashboardError] = useState("");
+    to_date: null
+  })
+  const [loadingDashboard, setLoadingDashboard] = useState(true)
+  const [dashboardError, setDashboardError] = useState('')
 
   const loadDashboard = useCallback(async () => {
-    setLoadingDashboard(true);
-    setDashboardError("");
+    setLoadingDashboard(true)
+    setDashboardError('')
 
-    const res = await getDashboard(dashboardFilter);
+    const res = await getDashboard(dashboardFilter)
 
     if (res?.success) {
-      setDashboardData(res.data || emptyDashboardData);
+      setDashboardData(res.data || emptyDashboardData)
     } else {
-      setDashboardData(emptyDashboardData);
-      setDashboardError(res?.message || "Unable to load dashboard");
+      setDashboardData(emptyDashboardData)
+      setDashboardError(res?.message || 'Unable to load dashboard')
     }
 
-    setLoadingDashboard(false);
-  }, [dashboardFilter]);
+    setLoadingDashboard(false)
+  }, [dashboardFilter])
 
   useEffect(() => {
-    loadDashboard();
-  }, [loadDashboard]);
+    loadDashboard()
+  }, [loadDashboard])
 
   const setDashboardFilterValue = (name, value) => {
-    setDashboardFilter((current) => ({
+    setDashboardFilter(current => ({
       ...current,
-      [name]: value,
-    }));
-  };
+      [name]: value
+    }))
+  }
 
   const clearDashboardFilter = () => {
-    setDashboardFilter({ from_date: null, to_date: null });
-  };
+    setDashboardFilter({ from_date: null, to_date: null })
+  }
 
-  const resolvedRoleSlug = dashboardData?.role || roleSlug;
-  const adminView = dashboardData?.scope ? dashboardData.scope === "admin" : isAdminRole(roleSlug);
+  const resolvedRoleSlug = dashboardData?.role || roleSlug
+  const adminView = dashboardData?.scope
+    ? dashboardData.scope === 'admin'
+    : isAdminRole(roleSlug)
 
   const dashboard = useMemo(
     () => ({
       roleLabel: getRoleLabel(resolvedRoleSlug),
-      stats: (dashboardData.summary || []).map((stat) => ({
+      stats: (dashboardData.summary || []).map(stat => ({
         ...stat,
         icon: statIconMap[stat.key] || Activity,
         value: stat.value ?? 0,
-        delta: stat.delta || "0",
-        tone: stat.tone || "blue",
+        delta: stat.delta || '0',
+        tone: stat.tone || 'blue'
       })),
-      title: adminView ? "Operations Dashboard" : "My Dashboard",
-      subtitle: adminView ? "Live CRM workload, team performance, and SLA health." : "Your assigned work, follow-ups, and ticket progress.",
+      title: adminView ? 'Operations Dashboard' : 'My Dashboard',
+      subtitle: adminView
+        ? 'Live CRM workload, team performance, and SLA health.'
+        : 'Your assigned work, follow-ups, and ticket progress.'
     }),
     [adminView, dashboardData, resolvedRoleSlug]
-  );
+  )
 
   return {
     dashboard,
@@ -85,6 +98,6 @@ export const useDashboardData = ({ roleSlug = "user" } = {}) => {
     setDashboardFilterValue,
     clearDashboardFilter,
     loadDashboard,
-    adminView,
-  };
-};
+    adminView
+  }
+}

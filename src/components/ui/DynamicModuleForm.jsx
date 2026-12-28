@@ -196,7 +196,7 @@ function DynamicModuleForm ({
             >
               {section.title && (
                 <div
-                  className={`bg-slate-100 py-1 flex text-md font-semibold items-center mb-2 ${
+                  className={`bg-slate-100 py-1 ${Icon ? '' : 'px-1.5'} flex text-md font-semibold items-center mb-2 ${
                     sectionIndex !== 0 ? 'mt-4' : ''
                   }`}
                 >

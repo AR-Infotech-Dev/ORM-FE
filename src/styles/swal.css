@@ -1,0 +1,23 @@
+.swal2-title {
+  font-size: 1.3em;
+  padding-top: 6px;
+}
+.swal2-html-container {
+  font-size: 1em;
+  padding-top: 6px;
+}
+.swal2-styled {
+  font-size: 0.8em !important;
+}
+div:where(.swal2-icon) {
+  width: 3em !important;
+  height: 3em !important;
+}
+div:where(.swal2-icon) .swal2-icon-content {
+  display: flex;
+  align-items: center;
+  font-size: 2.75em !important;
+}
+div:where(.swal2-container) div:where(.swal2-popup) {
+  width: 25em !important;
+}
