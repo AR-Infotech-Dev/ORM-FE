@@ -1,5 +1,6 @@
 import Spinner from '@components/ui/Spinner'
 import NoData from './NoData'
+import SpinnerIllustration from '../ui/SpinnerIllustration'
 
 function GridView ({
   rows = [],
@@ -12,8 +13,7 @@ function GridView ({
   if (loading) {
     return (
       <div className='grid h-full w-full place-items-center'>
-        {' '}
-        <Spinner />{' '}
+        <SpinnerIllustration />
       </div>
     )
   }

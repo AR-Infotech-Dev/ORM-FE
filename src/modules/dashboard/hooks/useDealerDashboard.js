@@ -8,19 +8,7 @@ import {
   CreditCard
 } from 'lucide-react'
 import { getRandomSeries } from '../utils/dashboard.utils'
-const money = value =>
-  new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    minimumFractionDigits: 0
-  }).format(value)
-
-const statusClasses = {
-  Confirmed: 'bg-emerald-50 text-emerald-600',
-  Waiting: 'bg-amber-50 text-amber-600',
-  Rejected: 'bg-red-50 text-red-600',
-  Invoiced: 'bg-violet-50 text-violet-600'
-}
+import { money, statusClasses, formatRecentOrders } from '../utils/recentOrders'
 
 function getStats (data, sales) {
   return [
@@ -105,20 +93,7 @@ export const useDealerDashboard = () => {
   const weeklySales = dashboardData?.weekly_sales || []
   const frequentProducts = dashboardData?.frequently_ordered || []
   const sales = money(weeklySales.reduce((sum, amount) => sum + amount, 0))
-  const recent_orders = (dashboardData?.recent_orders || []).map(order => ({
-    id: order.order_id,
-    orderNo: order.order_no,
-    dealer: order.dealer_name,
-    value: money(order.total_amount),
-    status: order.order_status
-      .replaceAll('_', ' ')
-      .replace(/^./, c => c.toUpperCase()),
-    date: new Date(order.order_date).toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric'
-    })
-  }))
+  const recent_orders = formatRecentOrders(dashboardData?.recent_orders)
 
   return {
     credit: dashboardData,

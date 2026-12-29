@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import OrderHistory from '@modules/orders/booking/components/OrderHistory'
 import { getInitials } from '@/utils/common'
 import { ArrowRight, Copy, CopyCheck, ChevronRight } from 'lucide-react'
@@ -23,18 +24,16 @@ function RecentOrders ({ recent_orders = [], statusClasses = {} }) {
             {recent_orders.length} orders
           </span>
         </div>
-        <button
-          type='button'
+        <Link to='/orders/booking'
           className='inline-flex items-center gap-1.5 text-[10px]! font-medium text-blue-600 transition-colors hover:text-blue-700'
         >
           View All
           <ArrowRight size={10} />
-        </button>
-        {/* <button className='text-xs font-medium text-blue-600'>View All</button> */}
+        </Link>
       </div>
 
       <div className='w-full min-h-0 flex-1 overflow-y-auto overflow-x-auto scrollbar-none'>
-        <table className='recent-orders-table w-full min-w-full table-fixed text-left'>
+        <table className='recent-orders-table w-full min-w-[640px]! table-fixed text-left'>
           <colgroup>
             <col className='w-[23%]' />
             <col className='w-[31%]' />

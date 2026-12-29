@@ -71,8 +71,8 @@ function DealerDashboard () {
               {/* Column 3 */}
               <div className='min-w-0 lg:col-span-4'>
                 <div className='flex w-full flex-col gap-2'>
-                  <OrderStatus counts={statusCounts} latest={latestOrder} />
                   <CreditWidget credit={credit} />
+                  <OrderStatus counts={statusCounts} latest={latestOrder} />
                   {/* <MySalesman salesman={salesman} /> */}
                 </div>
               </div>

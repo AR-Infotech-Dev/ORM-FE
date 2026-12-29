@@ -29,7 +29,7 @@ export function PdfLoadingState ({ message, children }) {
   return (
     <div className='flex min-h-full w-full flex-col items-center justify-center gap-3 p-4 text-center'>
       <img
-        src={import.meta.env.BASE_URL + 'svg/loading-pdf.svg'}
+        src={import.meta.env.BASE_URL + 'svg/loading_pdf.svg'}
         alt=''
         className='h-[220px] w-[350px] max-w-full object-contain'
       />
@@ -153,7 +153,7 @@ export default function PdfViewer ({ blob, url, title }) {
           <PdfPage key={index} pdf={pdf} number={index + 1} width={width} />
         ))
       ) : (
-        <PdfErrorState message='Loading PDF...' />
+        <PdfLoadingState message='Loading PDF...' />
       )}
     </section>
   )

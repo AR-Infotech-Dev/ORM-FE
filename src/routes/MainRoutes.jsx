@@ -67,6 +67,8 @@ const withPermission = (menuId, element) => (
   <PermissionRoute menuId={menuId}>{element}</PermissionRoute>
 )
 
+const MyLedger = lazy(() => import('@modules/dealer/MyLedger'))
+
 const menuRouteComponents = {
   '/dashboard': Dashboard,
   '/users': UsersModulePage,
@@ -81,6 +83,8 @@ const menuRouteComponents = {
 
   '/dealers': DealerModulePage,
   '/products': ProductModulePage,
+  '/ledger': MyLedger,
+  '/my-ledger': MyLedger,
   '/catalogue': ProductModulePage,
   '/product': ProductModulePage,
   '/teams': MyTeamsModulePage,
@@ -135,7 +139,7 @@ function MainRoutes () {
   const storedMenus = getStoredMenuList()
   const [menus, setMenus] = useState(() => storedMenus)
   const [loadingMenus, setLoadingMenus] = useState(!storedMenus.length)
-  const { authSession } = useAuth()
+  const { authSession, loggedInUser } = useAuth()
 
   useEffect(() => {
     const syncMenus = event => {
@@ -219,6 +223,10 @@ function MainRoutes () {
             {/* CUSTOM ROUTES */}
             <Route path='/profile' element={<UserProfilePage />} />
 
+            {['dealer', 'dealer_user'].includes(loggedInUser?.role_slug) &&
+              !dynamicRoutes.some(route => route.path === '/my-ledger') && (
+                <Route path='/my-ledger' element={<MyLedger />} />
+              )}
             {/* ROUTES FROM MENU MASTER */}
             {dynamicRoutes.map(route => (
               <Route

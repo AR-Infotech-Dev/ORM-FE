@@ -64,12 +64,12 @@ function OrdersBookingPage ({ menu_id }) {
   } = useOrderBookingTableConfig({ resolvedMenuID, filterState })
 
   useEffect(() => {
-    if (!location.state?.fromCart) return
+    if (!location.state?.fromCart && !location.state?.newOrder) return
     navigate(location.pathname, { replace: true, state: null })
     if (!permissions.canAdd)
       return toast.error('Order creation permission required')
-    if (!cartItems.length) return
-    setCheckoutItems(cartItems)
+    if (location.state.fromCart && !cartItems.length) return
+    setCheckoutItems(location.state.fromCart ? cartItems : null)
     setSelectedOrder(null)
     setIsFlyoutOpen(true)
   }, [location.key])

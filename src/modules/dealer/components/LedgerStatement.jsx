@@ -4,7 +4,7 @@ import { Download, X } from 'lucide-react'
 import FlyoutPanel from '@components/ui/FlyoutPanel'
 import { getDealerLedgerPdf } from '../data/dealer.service'
 
-function LedgerStatement ({ onClose }) {
+function LedgerStatement ({ onClose, period }) {
   const [preview, setPreview] = useState(null)
   const url = preview?.url
   const [error, setError] = useState('')
@@ -16,7 +16,7 @@ function LedgerStatement ({ onClose }) {
 
     const load = async () => {
       try {
-        const res = await getDealerLedgerPdf()
+        const res = await getDealerLedgerPdf(period)
         if (!active) return
         if (!res.success || res.data?.type !== 'application/pdf') {
           const message = {
@@ -38,14 +38,18 @@ function LedgerStatement ({ onClose }) {
       active = false
       if (pdfUrl) URL.revokeObjectURL(pdfUrl)
     }
-  }, [attempt])
+  }, [attempt, period])
 
   return (
     <FlyoutPanel
       isOpen
       onClose={onClose}
       title='Ledger Statement'
-      subtitle='Current financial year to date'
+      subtitle={
+        period
+          ? period.from_date + ' to ' + period.to_date
+          : 'Current financial year to date'
+      }
       panelClassName='!w-[680px] max-w-full'
       loading={!url && !error}
       closeButton={

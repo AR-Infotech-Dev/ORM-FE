@@ -67,7 +67,7 @@ function MiniChart ({ series, color }) {
 
 export default function Stats ({stats}) {
   return (
-    <div className='grid grid-cols-1 gap-1.5 sm:grid-cols-3 xl:grid-cols-5'>
+    <div className={stats.length === 4 ? 'grid grid-cols-1 gap-2 @min-[480px]:grid-cols-2 @min-[980px]:grid-cols-4' : 'grid grid-cols-1 gap-1.5 sm:grid-cols-3 xl:grid-cols-5'}>
       {stats.map(item => {
         const Icon = item.icon
         return (
