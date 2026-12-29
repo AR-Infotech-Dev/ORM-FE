@@ -1,0 +1,148 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="loading-pdf-title loading-pdf-desc">
+  <title id="loading-pdf-title">Loading PDF Document</title>
+  <desc id="loading-pdf-desc">Animated illustration of a PDF document loading with a spinning progress ring and shimmering content lines.</desc>
+
+  <defs>
+    <filter id="doc-shadow" x="42" y="28" width="156" height="190" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="6"/>
+      <feGaussianBlur stdDeviation="8"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0588235 0 0 0 0 0.0901961 0 0 0 0 0.164706 0 0 0 0.08 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+    <linearGradient id="paper-grad" x1="120" y1="38" x2="120" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="badge-grad" x1="164" y1="146" x2="198" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes spin-ring {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-fast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes float-doc {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes line-pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes progress-sweep {
+      0% { transform: translateX(-28px); opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { transform: translateX(46px); opacity: 0.2; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .ring-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spin-ring 18s linear infinite;
+    }
+    .arc-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spin-fast 1.6s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+    }
+    .badge-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spin-fast 1.2s linear infinite;
+    }
+    .doc-float {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: float-doc 3.6s ease-in-out infinite;
+    }
+    .line-1 { animation: line-pulse 1.8s ease-in-out 0s infinite; }
+    .line-2 { animation: line-pulse 1.8s ease-in-out 0.25s infinite; }
+    .line-3 { animation: line-pulse 1.8s ease-in-out 0.5s infinite; }
+    .line-4 { animation: line-pulse 1.8s ease-in-out 0.75s infinite; }
+    .progress-bar {
+      animation: progress-sweep 1.6s ease-in-out infinite;
+    }
+    .spark-a {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .spark-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 2.8s ease-in-out 1.4s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring-spin, .arc-spin, .badge-spin, .doc-float,
+      .line-1, .line-2, .line-3, .line-4, .progress-bar, .spark-a, .spark-b {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- Subtle Ambient Backdrop + Outer Loader Ring -->
+  <g id="backdrop">
+    <circle cx="120" cy="122" r="92" fill="#F8FAFC"/>
+    <circle class="ring-spin" cx="120" cy="122" r="82" stroke="#DBEAFE" stroke-width="2.5" stroke-dasharray="10 7" stroke-linecap="round"/>
+    <circle class="arc-spin" cx="120" cy="122" r="82" stroke="#2563EB" stroke-width="3" stroke-dasharray="64 460" stroke-linecap="round"/>
+    <circle cx="120" cy="122" r="68" fill="#DBEAFE" fill-opacity="0.45"/>
+
+    <!-- Decorative subtle sparks -->
+    <circle class="spark-a" cx="44" cy="84" r="3" fill="#93C5FD"/>
+    <circle class="spark-b" cx="196" cy="76" r="2.5" fill="#93C5FD"/>
+    <rect class="spark-b" x="46" y="164" width="6" height="6" rx="1.5" transform="rotate(-18 46 164)" fill="#DBEAFE"/>
+    <path class="spark-a" d="M188 112L194 108M190 118L197 118" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Intact Main Document -->
+  <g id="document-body" class="doc-float" filter="url(#doc-shadow)">
+    <path d="M68 42C68 37.5817 71.5817 34 76 34H140L172 66V184C172 188.418 168.418 192 164 192H76C71.5817 192 68 188.418 68 184V42Z" fill="url(#paper-grad)" stroke="#93C5FD" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Folded Corner -->
+    <path d="M140 34L172 66H146C142.686 66 140 63.3137 140 60V34Z" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- PDF Header Pill -->
+    <rect x="82" y="50" width="44" height="20" rx="5" fill="#2563EB"/>
+    <text x="104" y="64" text-anchor="middle" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">PDF</text>
+
+    <!-- Shimmering / Loading Content Lines -->
+    <rect class="line-1" x="82" y="84" width="76" height="6" rx="3" fill="#93C5FD"/>
+    <rect class="line-2" x="82" y="100" width="62" height="6" rx="3" fill="#DBEAFE"/>
+    <rect class="line-3" x="82" y="116" width="72" height="6" rx="3" fill="#93C5FD"/>
+    <rect class="line-4" x="82" y="132" width="48" height="6" rx="3" fill="#DBEAFE"/>
+
+    <!-- Progress Track at Bottom of Page -->
+    <rect x="82" y="156" width="74" height="7" rx="3.5" fill="#DBEAFE"/>
+    <clipPath id="progress-clip">
+      <rect x="82" y="156" width="74" height="7" rx="3.5"/>
+    </clipPath>
+    <g clip-path="url(#progress-clip)">
+      <rect class="progress-bar" x="82" y="156" width="32" height="7" rx="3.5" fill="#2563EB"/>
+    </g>
+  </g>
+
+  <!-- Loading Spinner Badge -->
+  <g id="loading-badge">
+    <circle cx="176" cy="172" r="24" fill="#FFFFFF"/>
+    <circle cx="176" cy="172" r="20" fill="url(#badge-grad)"/>
+    <!-- Subtle inner track -->
+    <circle cx="176" cy="172" r="10.5" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="3" fill="none"/>
+    <!-- Rotating white spinner highlight -->
+    <circle class="badge-spin" cx="176" cy="172" r="10.5" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="22 44" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

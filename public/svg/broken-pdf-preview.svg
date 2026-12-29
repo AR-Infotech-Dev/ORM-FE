@@ -1,0 +1,147 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="broken-pdf-title broken-pdf-desc">
+  <title id="broken-pdf-title">Broken PDF Document</title>
+  <desc id="broken-pdf-desc">Illustration of a torn and corrupted PDF document with a warning badge.</desc>
+
+  <defs>
+    <filter id="doc-shadow" x="42" y="28" width="156" height="190" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="6"/>
+      <feGaussianBlur stdDeviation="8"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0588235 0 0 0 0 0.0901961 0 0 0 0 0.164706 0 0 0 0.08 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+    <linearGradient id="paper-grad" x1="120" y1="38" x2="120" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="badge-grad" x1="164" y1="146" x2="198" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes spin-ring {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes float-fracture {
+      0%, 100% { transform: translate(3px, 8px) rotate(2.5deg); }
+      50% { transform: translate(5px, 12px) rotate(4deg); }
+    }
+    @keyframes float-doc {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes badge-pop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.65; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .ring-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spin-ring 24s linear infinite;
+    }
+    .doc-float {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: float-doc 4s ease-in-out infinite;
+    }
+    .torn-bottom {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: float-fracture 4s ease-in-out infinite;
+    }
+    .badge-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: badge-pop 2.8s ease-in-out infinite;
+    }
+    .badge-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse-ring 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+    .spark-a {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    .spark-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 3s ease-in-out 1.5s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring-spin, .doc-float, .torn-bottom, .badge-pop, .badge-pulse, .spark-a, .spark-b {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- Subtle Ambient Backdrop -->
+  <g id="backdrop">
+    <circle cx="120" cy="122" r="92" fill="#F8FAFC"/>
+    <circle class="ring-spin" cx="120" cy="122" r="82" stroke="#DBEAFE" stroke-width="2" stroke-dasharray="8 6" stroke-linecap="round"/>
+    <circle cx="120" cy="122" r="68" fill="#DBEAFE" fill-opacity="0.45"/>
+    <!-- Decorative subtle sparks / fragments -->
+    <circle class="spark-a" cx="44" cy="84" r="3" fill="#93C5FD"/>
+    <circle class="spark-b" cx="196" cy="76" r="2.5" fill="#93C5FD"/>
+    <rect class="spark-b" x="46" y="164" width="6" height="6" rx="1.5" transform="rotate(-18 46 164)" fill="#DBEAFE"/>
+    <path class="spark-a" d="M188 112L194 108M190 118L197 118" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Main Document (Upper / Left Torn Half + Lower / Right Slightly Shifted Half) -->
+  <g id="document-body" class="doc-float" filter="url(#doc-shadow)">
+    <!-- Upper-Left Main Sheet -->
+    <path d="M68 40C68 35.5817 71.5817 32 76 32H140L172 64V102L152 110L138 98L122 116L106 106L92 124L74 116L68 122V40Z" fill="url(#paper-grad)" stroke="#93C5FD" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Folded Corner -->
+    <path d="M140 32L172 64H146C142.686 64 140 61.3137 140 58V32Z" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- PDF Header Pill -->
+    <rect x="82" y="48" width="44" height="20" rx="5" fill="#2563EB"/>
+    <text x="104" y="62" text-anchor="middle" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">PDF</text>
+
+    <!-- Upper Content Lines (Interrupted by tear) -->
+    <rect x="82" y="80" width="72" height="6" rx="3" fill="#93C5FD"/>
+    <rect x="82" y="94" width="46" height="6" rx="3" fill="#DBEAFE"/>
+
+    <!-- Lower-Right Detached / Fractured Sheet -->
+    <g class="torn-bottom">
+      <path d="M68 128L74 122L92 130L106 112L122 122L138 104L152 116L172 108V184C172 188.418 168.418 192 164 192H76C71.5817 192 68 188.418 68 184V128Z" fill="url(#paper-grad)" stroke="#93C5FD" stroke-width="2" stroke-linejoin="round"/>
+
+      <!-- Corrupted / Broken Content Lines -->
+      <rect x="82" y="140" width="54" height="6" rx="3" fill="#DBEAFE"/>
+      <rect x="82" y="154" width="74" height="6" rx="3" fill="#93C5FD"/>
+      <rect x="82" y="168" width="38" height="6" rx="3" fill="#DBEAFE"/>
+      <!-- Accent bar -->
+      <rect x="128" y="168" width="18" height="6" rx="3" fill="#2563EB"/>
+    </g>
+  </g>
+
+  <!-- Error / Warning Badge -->
+  <g id="error-badge">
+    <circle class="badge-pulse" cx="176" cy="172" r="22" stroke="#93C5FD" stroke-width="2.5" fill="none"/>
+    <g class="badge-pop">
+      <circle cx="176" cy="172" r="24" fill="#FFFFFF"/>
+      <circle cx="176" cy="172" r="20" fill="url(#badge-grad)"/>
+      <!-- Exclamation Mark -->
+      <path d="M176 162V173" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="176" cy="180.5" r="2" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>
