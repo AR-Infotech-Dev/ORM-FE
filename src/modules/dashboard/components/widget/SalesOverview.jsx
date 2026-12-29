@@ -1,7 +1,7 @@
 import React from "react";
 import Chart from "react-apexcharts";
 
-function SalesOverview() {
+function SalesOverview({ weeklySales, sales, orders }) {
   const options = {
     chart: {
       type: "bar",
@@ -25,7 +25,7 @@ function SalesOverview() {
     },
 
     xaxis: {
-      categories: ["W1", "W2", "W3", "W4"],
+      categories: ["1-7", "8-14", "15-21", "22-28", "29+"],
       labels: {
         style: {
           fontSize: "9px",
@@ -62,16 +62,7 @@ function SalesOverview() {
     },
   };
 
-  const series = [
-    {
-      name: "Sales",
-      data: [850, 1250, 1150, 1300],
-    },
-    {
-      name: "Target",
-      data: [1100, 1450, 1400, 1550],
-    },
-  ];
+  const series = [{ name: "Sales", data: weeklySales }];
 
   return (
     <section className="rounded-sm border border-slate-100 bg-white shadow-sm">
@@ -83,61 +74,16 @@ function SalesOverview() {
             Sales Overview
           </h3>
         </div>
-
-        <button className="rounded-sm border border-slate-200 px-2 py-1 text-xs text-slate-500">
-          This Month
-        </button>
+        <span className="text-xs text-slate-500">This month</span>
       </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-2 border-y border-slate-100">
-        <div className="px-3 py-2">
-          <p className="text-[9px] text-slate-400">
-            Total Sales
-          </p>
-
-          <p className="text-lg font-bold text-slate-800">
-            ₹ 3,25,000
-          </p>
-
-          <p className="text-[9px] text-emerald-600">
-            ↑ 12% from last month
-          </p>
+      <div className="grid grid-cols-2 border-y border-slate-100 text-xs text-slate-500">
+        <div className="px-3 py-2">Total Sales
+          <p className="text-lg font-bold text-slate-800">{sales}</p>
         </div>
-
-        <div className="border-l border-slate-100 px-3 py-2">
-          <p className="text-[9px] text-slate-400">
-            Total Orders
-          </p>
-
-          <p className="text-lg font-bold text-slate-800">
-            48
-          </p>
-
-          <p className="text-[9px] text-emerald-600">
-            ↑ 8% from last month
-          </p>
+        <div className="border-l border-slate-100 px-3 py-2">Total Orders
+          <p className="text-lg font-bold text-slate-800">{orders}</p>
         </div>
       </div>
-
-      {/* Legend */}
-      <div className="flex gap-4 px-3 pt-2">
-        <div className="flex items-center gap-1">
-          <span className="h-2 w-2 rounded-sm bg-blue-600" />
-          <span className="text-[9px] text-slate-500">
-            Sales
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1">
-          <span className="h-2 w-2 rounded-sm bg-slate-300" />
-          <span className="text-[9px] text-slate-500">
-            Target
-          </span>
-        </div>
-      </div>
-
-      {/* Chart */}
       <div className="px-1 pb-2">
         <Chart
           options={options}

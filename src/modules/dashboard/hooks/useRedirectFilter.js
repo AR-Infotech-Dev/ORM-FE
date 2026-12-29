@@ -1,14 +1,14 @@
-import { useAppSelector, useModuleFilters } from "@store/hooks";
+import { useAppSelector, useModuleFilters } from '@store/hooks'
 export const useRedirectFilter = () => {
-    const { setSearchText, applyFilterPayload } = useModuleFilters();
+  const { setSearchText, applyFilterPayload } = useModuleFilters()
 
-    const applyTicketRedirectFilter = (label = '') => {
-        switch (label) {
-            default:
-                break;
-        }
+  const applyTicketRedirectFilter = (label = '') => {
+    switch (label) {
+      default:
+        break
     }
-    return {
-        applyTicketRedirectFilter
-    };
-};
+  }
+  return {
+    applyTicketRedirectFilter
+  }
+}

@@ -85,7 +85,7 @@ export default function Stats ({stats}) {
                 <div className='mt-1 flex items-center gap-1.5'>
                   <span className='text-xs font-medium text-emerald-600'>
                     {' '}
-                    ↑ {item.change}{' '}
+                    {item.change}{' '}
                   </span>
                   <span className='text-xs text-slate-400'>
                     {' '}
@@ -107,9 +107,9 @@ export default function Stats ({stats}) {
                 {' '}
                 {item.value}{' '}
               </h2>
-              <div className='w-[40%] min-w-20'>
+              {item.series && (<div className='w-[40%] min-w-20'>
                 <MiniChart series={item.series} color={item.chartColor} />
-              </div>
+              </div>)}
             </div>
           </div>
         )

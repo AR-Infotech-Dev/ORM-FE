@@ -2,12 +2,13 @@ import { useAuth } from '@auth/components/AuthProvider'
 import DealerDashboard from './components/DealerDashboard'
 
 const DASHBOARD_MAP = {
-  dealer: DealerDashboard
+  dealer: DealerDashboard,
+  dealer_user: DealerDashboard
 }
 
 export function Dashboard () {
   const { loggedInUser } = useAuth()
-  const roleSlug = loggedInUser?.role_slug || 'user'
+  const roleSlug = loggedInUser?.role_slug?.toLowerCase() || 'user'
   const DashboardView = DASHBOARD_MAP[roleSlug]
 
   return (

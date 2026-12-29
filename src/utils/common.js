@@ -68,12 +68,17 @@ export const getAvatarColor = (value = '') => {
   }
   return COLORS[Math.abs(hash) % COLORS.length]
 }
-export const getInitials = (name = '') =>
-  name
-    .split(' ')
-    .map(n => n[0])
+export const getInitials = (name = '') => {
+  const cleanName = name.split('-')[0].trim()
+
+  return cleanName
+    .split(/\s+/) // Extra spaces handle karanyasathi
+    .filter(Boolean)
+    .slice(0, 2) // Fakta pahile 2 shabda ghene ("Sanket" ani "Car")
+    .map(word => word[0])
     .join('')
     .toUpperCase()
+}
 export const formatDate = (dateString, type = 'full') => {
   if (!dateString) return ''
 

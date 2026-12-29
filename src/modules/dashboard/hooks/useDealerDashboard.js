@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { emptyDealerData } from '../data/module.schema'
+import { useCallback, useEffect, useState } from 'react'
 import { getDashboard } from '../data/dashboard.service'
 import {
   IndianRupee,
@@ -8,140 +7,75 @@ import {
   ReceiptText,
   CreditCard
 } from 'lucide-react'
-const stats = [
-  {
-    title: 'Outstanding Balance',
-    value: '₹16,735',
-    change: 'Dr',
-    subtitle: 'Current ledger balance',
-    icon: IndianRupee,
-    iconClass: 'text-blue-600 bg-blue-50',
-    chartColor: '#3B82F6',
-    series: [9200, 10400, 9800, 12100, 13655, 15100, 16735]
-  },
-  {
-    title: 'Available Credit',
-    value: '₹8,265',
-    change: 'Available',
-    subtitle: 'From ₹25,000 limit',
-    icon: CreditCard,
-    iconClass: 'text-violet-600 bg-violet-50',
-    chartColor: '#7C3AED',
-    series: [15800, 14600, 15200, 12900, 11345, 9900, 8265]
-  },
-  {
-    title: 'Total Orders',
-    value: '24',
-    change: '+12%',
-    subtitle: 'vs last month',
-    icon: ShoppingCart,
-    iconClass: 'text-emerald-600 bg-emerald-50',
-    chartColor: '#12B76A',
-    series: [12, 18, 14, 22, 19, 24, 21]
-  },
-  {
-    title: 'Pending Orders',
-    value: '6',
-    change: '25% of total',
-    subtitle: '',
-    icon: Clock3,
-    iconClass: 'text-orange-600 bg-orange-50',
-    chartColor: '#F79009',
-    series: [4, 5, 3, 7, 5, 8, 6]
-  },
-  {
-    title: 'Total Invoices',
-    value: '6',
-    change: '₹16,735',
-    subtitle: 'This month',
-    icon: ReceiptText,
-    iconClass: 'text-rose-600 bg-rose-50',
-    chartColor: '#F43F5E',
-    series: [2, 3, 1, 4, 3, 5, 6]
-  }
-]
-
-const recent_orders = [
-  {
-    orderNo: 'SO-2026-0012',
-    dealer: 'Shree Medical Store',
-    value: '₹ 18,500',
-    status: 'Approved',
-    date: '15 Jul 2026'
-  },
-  {
-    orderNo: 'SO-2026-0012',
-    dealer: 'Shree Medical Store',
-    value: '₹ 18,500',
-    status: 'Approved',
-    date: '15 Jul 2026'
-  },
-  {
-    orderNo: 'SO-2026-0012',
-    dealer: 'Shree Medical Store',
-    value: '₹ 18,500',
-    status: 'Approved',
-    date: '15 Jul 2026'
-  },
-  {
-    orderNo: 'SO-2026-0012',
-    dealer: 'Shree Medical Store',
-    value: '₹ 18,500',
-    status: 'Approved',
-    date: '15 Jul 2026'
-  },
-  {
-    orderNo: 'SO-2026-0012',
-    dealer: 'Shree Medical Store',
-    value: '₹ 18,500',
-    status: 'Approved',
-    date: '15 Jul 2026'
-  },
-  {
-    orderNo: 'SO-2026-0012',
-    dealer: 'Shree Medical Store',
-    value: '₹ 18,500',
-    status: 'Approved',
-    date: '15 Jul 2026'
-  },
-  {
-    orderNo: 'SO-2026-0011',
-    dealer: 'Patil Medicals',
-    value: '₹ 24,000',
-    status: 'Pending',
-    date: '14 Jul 2026'
-  },
-  {
-    orderNo: 'SO-2026-0010',
-    dealer: 'Sai Trading',
-    value: '₹ 12,000',
-    status: 'Approved',
-    date: '14 Jul 2026'
-  },
-  {
-    orderNo: 'SO-2026-0009',
-    dealer: 'Matoshree Pharma',
-    value: '₹ 32,000',
-    status: 'In Process',
-    date: '13 Jul 2026'
-  },
-  {
-    orderNo: 'SO-2026-0008',
-    dealer: 'New Life Medical',
-    value: '₹ 9,500',
-    status: 'Delivered',
-    date: '12 Jul 2026'
-  }
-]
+import { getRandomSeries } from '../utils/dashboard.utils'
+const money = value =>
+  new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    minimumFractionDigits: 0
+  }).format(value)
 
 const statusClasses = {
-  Approved: 'bg-emerald-50 text-emerald-600',
-  Pending: 'bg-amber-50 text-amber-600',
-  In_Process: 'bg-blue-50 text-blue-600',
-  Delivered: 'bg-violet-50 text-violet-600'
+  Confirmed: 'bg-emerald-50 text-emerald-600',
+  Waiting: 'bg-amber-50 text-amber-600',
+  Rejected: 'bg-red-50 text-red-600',
+  Invoiced: 'bg-violet-50 text-violet-600'
 }
+
+function getStats (data, sales) {
+  return [
+    {
+      title: 'Outstanding Balance',
+      value: money(Math.abs(data.outstanding)),
+      change: data.outstanding < 0 ? 'Cr' : 'Dr',
+      subtitle: 'Current ledger balance',
+      icon: IndianRupee,
+      iconClass: 'text-blue-600 bg-blue-50',
+      series: getRandomSeries(),
+      chartColor: '#2563EB'
+    },
+    {
+      title: 'Available Credit',
+      value: money(data.available_credit),
+      subtitle: 'Limit ' + money(data.credit_limit),
+      icon: CreditCard,
+      iconClass: 'text-violet-600 bg-violet-50',
+      series: getRandomSeries(),
+      chartColor: '#7C3AED'
+    },
+    {
+      title: 'Total Orders',
+      value: data.total_orders,
+      subtitle: 'All time',
+      icon: ShoppingCart,
+      iconClass: 'text-emerald-600 bg-emerald-50',
+      series: getRandomSeries(),
+      chartColor: '#059669'
+    },
+    {
+      title: 'Pending Orders',
+      value: data.pending_orders,
+      subtitle: 'Awaiting approval',
+      icon: Clock3,
+      iconClass: 'text-orange-600 bg-orange-50',
+      series: getRandomSeries(),
+      chartColor: '#EA580C'
+    },
+    {
+      title: 'Total Invoices',
+      value: data.monthly_invoices,
+      change: sales,
+      subtitle: 'This month',
+      icon: ReceiptText,
+      iconClass: 'text-rose-600 bg-rose-50',
+      series: getRandomSeries(),
+      chartColor: '#e11d47f9'
+    }
+  ]
+}
+
 export const useDealerDashboard = () => {
-  const [dashboardData, setDashboardData] = useState(emptyDealerData)
+  const [dashboardData, setDashboardData] = useState(null)
   const [loadingDashboard, setLoadingDashboard] = useState(true)
   const [dashboardError, setDashboardError] = useState('')
 
@@ -150,14 +84,14 @@ export const useDealerDashboard = () => {
       setLoadingDashboard(true)
       setDashboardError('')
       const res = await getDashboard()
-      if (res?.success) {
-        setDashboardData(res.data || emptyDealerData)
+      if (res?.success && res.data?.scope === 'dealer') {
+        setDashboardData(res.data || null)
       } else {
-        setDashboardData(emptyDealerData)
+        setDashboardData(null)
         setDashboardError(res?.message || 'Unable to load dashboard')
       }
     } catch (error) {
-      setDashboardData(emptyDealerData)
+      setDashboardData(null)
       setDashboardError(error?.message || 'Unable to load dashboard')
     } finally {
       setLoadingDashboard(false)
@@ -168,14 +102,37 @@ export const useDealerDashboard = () => {
     loadDashboard()
   }, [loadDashboard])
 
-  const dashboard = useMemo(() => dashboardData, [dashboardData])
+  const weeklySales = dashboardData?.weekly_sales || []
+  const frequentProducts = dashboardData?.frequently_ordered || []
+  const sales = money(weeklySales.reduce((sum, amount) => sum + amount, 0))
+  const recent_orders = (dashboardData?.recent_orders || []).map(order => ({
+    id: order.order_id,
+    orderNo: order.order_no,
+    dealer: order.dealer_name,
+    value: money(order.total_amount),
+    status: order.order_status
+      .replaceAll('_', ' ')
+      .replace(/^./, c => c.toUpperCase()),
+    date: new Date(order.order_date).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    })
+  }))
 
   return {
-    stats,
+    credit: dashboardData,
+    statusCounts: dashboardData?.order_status_counts,
+    latestOrder: dashboardData?.recent_orders?.[0],
+    salesman: dashboardData?.salesman,
+    stats: dashboardData ? getStats(dashboardData, sales) : [],
     recent_orders,
+    frequentProducts,
+    newProducts: dashboardData?.new_products || [],
     statusClasses,
-    dashboardData,
-    dashboard,
+    sales,
+    weeklySales,
+    monthlyOrders: dashboardData?.monthly_orders,
     loadingDashboard,
     dashboardError,
     loadDashboard

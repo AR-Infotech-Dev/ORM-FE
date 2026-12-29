@@ -1,10 +1,12 @@
+import PdfViewer from '@components/ui/PdfViewer'
 import { useEffect, useState } from 'react'
 import { Download, X } from 'lucide-react'
 import FlyoutPanel from '@components/ui/FlyoutPanel'
 import { getInvoicePdf } from '../data/invoice.service'
 
 function InvoicePdfPreview ({ invoice, onClose }) {
-  const [url, setUrl] = useState('')
+  const [preview, setPreview] = useState(null)
+  const url = preview?.url
   const [error, setError] = useState('')
   const invoiceId = invoice.invoice_id
 
@@ -20,8 +22,7 @@ function InvoicePdfPreview ({ invoice, onClose }) {
           throw new Error(res.message || 'Unable to load invoice PDF')
         }
         pdfUrl = URL.createObjectURL(res.data)
-        console.log(pdfUrl)
-        setUrl(pdfUrl)
+        setPreview({ url: pdfUrl, blob: res.data })
       } catch (err) {
         if (active) setError(err.message || 'Unable to load invoice PDF')
       }
@@ -39,7 +40,7 @@ function InvoicePdfPreview ({ invoice, onClose }) {
       isOpen
       title='Invoice Preview'
       subtitle={invoice.invoice_no}
-      panelClassName='!w-[900px] max-w-full'
+      panelClassName='!w-[680px] max-w-full'
       loading={!url && !error}
       closeButton={
         <button
@@ -69,13 +70,7 @@ function InvoicePdfPreview ({ invoice, onClose }) {
           {error}{' '}
         </p>
       )}
-      {url && (
-        <iframe
-          title='Invoice PDF'
-          src={url + '#view=FitH&navpanes=0'}
-          className='block h-full w-full border-0'
-        />
-      )}
+      {url && <PdfViewer blob={preview.blob} url={url} title='Invoice PDF' />}
     </FlyoutPanel>
   )
 }

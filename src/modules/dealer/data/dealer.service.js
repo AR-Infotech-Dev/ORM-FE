@@ -95,3 +95,10 @@ export const syncDealerCreditLimits = (body = {}) =>
     body,
     timeout: 90000
   })
+
+export const getDealerLedgerPdf = () =>
+  makeRequest('/dealers/ledger/pdf', {
+    method: 'GET',
+    responseType: 'blob',
+    timeout: 60000
+  })
